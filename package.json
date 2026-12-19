@@ -1,0 +1,9 @@
+{
+  "name": "bigmuscles-nutrition",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
