@@ -3518,6 +3518,15 @@
     const key = flKey(f) || fixedFlavours[p.id];
     return Object.hasOwn(flavours, key) ? flavours[key] : ["#f3eee6", "#87735d"];
   }
+  function flavourMotif(p, f) {
+    const key = flKey(f) || fixedFlavours[p.id] || "";
+    if (/chocolate|brownie|hazelnut|peanut|cookie|rocky/.test(key)) return "chocolate";
+    if (/coffee|latte|cola/.test(key)) return "coffee";
+    if (/arctic|ice|unflavoured/.test(key)) return "ice";
+    if (/vanilla|cream|kulfi/.test(key)) return "cream";
+    if (/strawberry|mango|banana|melon|kiwi|tiger|beach|orange/.test(key)) return "fruit";
+    return p.stack ? "chocolate" : "cream";
+  }
   function hexRGB(h) {
     var v = parseInt(h.slice(1), 16);
     return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
@@ -3557,6 +3566,7 @@
     var t = flavourTone(flCol(p, opt)[0]),
       instant = cut || !tone;
     (instant && root.classList.add("notx"),
+      root.style.setProperty("--motif", 'url("assets/motifs/' + flavourMotif(p, opt) + '.svg")'),
       setNums(["--pr", "--pg", "--pb"], t.bg),
       setNums(["--tr", "--tg", "--tb"], t.fg),
       root.classList.toggle("pd-light", !!t.light),
@@ -4206,7 +4216,7 @@
         esc(p.n) +
         '</span></nav><div class="pp">'),
       (h +=
-        '<div class="pp__g"><div class="plw">' +
+        '<div class="pp__g"><div class="plw"><span class="pfm" aria-hidden="true"></span>' +
         badgeHTML(p) +
         pdStage(p) +
         '</div></div><div class="pp__i">'),

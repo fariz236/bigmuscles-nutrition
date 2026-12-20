@@ -5337,6 +5337,19 @@ body[data-view="pdp"] .dock {
     transparent
   );
 }
+.pfm {
+  position: absolute;
+  inset: -2% calc(-1 * var(--g)) 0;
+  pointer-events: none;
+  background: rgb(var(--tr) var(--tg) var(--tb) / 0.14);
+  -webkit-mask: var(--motif) center / 100% 100% no-repeat;
+  mask: var(--motif) center / 100% 100% no-repeat;
+}
+@media (min-width: 900px) {
+  .pfm {
+    inset: -4% -7% 0 calc(-1 * var(--g));
+  }
+}
 .mega__f {
   grid-template-columns: 44% 1fr;
 }
