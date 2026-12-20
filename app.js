@@ -173,79 +173,46 @@
   P.forEach(function (p, i) {
     ((byId[p.id] = p), (p.i = i), (p.pc = p.m > p.p ? Math.round(((p.m - p.p) / p.m) * 100) : 0));
   });
-  var FLC = {
-      "belgian chocolate": ["#663b29", "#e2a468"],
-      "double rich chocolate": ["#602831", "#cf7358"],
-      "rich chocolate": ["#69394c", "#c98a58"],
-      chocolate: ["#6c4439", "#d6a273"],
-      "chocolate hazelnut": ["#6d4113", "#e3b16d"],
-      "chocolate brownie": ["#4c3026", "#b5683e"],
-      "chocolate peanut butter": ["#745415", "#f0c776"],
-      "cafe latte": ["#625245", "#f1dcc0"],
-      "arabica coffee": ["#473b28", "#b98a5c"],
-      "vanilla cream": ["#776434", "#fff6df"],
-      "strawberry milkshake": ["#873f5d", "#ffd0de"],
-      strawberry: ["#90363c", "#ff8fa9"],
-      "albion strawberry": ["#8a3348", "#ff8da5"],
-      "strawberry kiwi": ["#753968", "#a8d94f"],
-      "smooth banana cream": ["#656900", "#fff3ad"],
-      "cookie and cream": ["#395172", "#e9e0cc"],
-      "rocky road": ["#583463", "#d89c6c"],
-      "mango magic": ["#794900", "#ffd36a"],
-      "malai kulfi": ["#1c6048", "#f3e7c6"],
-      "sex on the beach": ["#984424", "#ff7aa4"],
-      "watermelon lime": ["#8c2f4d", "#a4d84f"],
-      "arctic blast": ["#185f81", "#aef0ff"],
-      "tigers blood": ["#7c2526", "#ff7a93"],
-      unflavoured: ["#e4e2de", "#ffffff"],
-    },
-    PCOL = {
-      creatine: ["#2d4e79", "#9db4c9"],
-      "benchmark-creatine": ["#695526", "#f4eee0"],
-      "clean-isolate": ["#814626", "#f0b98c"],
-      "gold-whey-isolate-freak": ["#6b5115", "#d94a3c"],
-      "premium-gold-whey-freak": ["#76541c", "#d94a3c"],
-      "nitra-isolate-freak": ["#2b4880", "#d94a3c"],
-      "fizzy-whey": ["#904018", "#ffb48a"],
-      frotein: ["#865903", "#ffd98a"],
-    },
-    FLM = {
-      "belgian chocolate": "chunks",
-      "double rich chocolate": "chunks",
-      "rich chocolate": "chunks",
-      chocolate: "chunks",
-      "chocolate hazelnut": "hazel",
-      "chocolate brownie": "chunks",
-      "chocolate peanut butter": "peanut",
-      "cafe latte": "latte",
-      "arabica coffee": "beans",
-      "vanilla cream": "vanilla",
-      "strawberry milkshake": "berries",
-      strawberry: "berries",
-      "albion strawberry": "berries",
-      "strawberry kiwi": "kiwi",
-      "smooth banana cream": "banana",
-      "cookie and cream": "crumbs",
-      "rocky road": "rocky",
-      "mango magic": "mango",
-      "malai kulfi": "pista",
-      "sex on the beach": "tropical",
-      "watermelon lime": "melon",
-      "arctic blast": "ice",
-      "tigers blood": "tiger",
-      unflavoured: "",
-    },
-    PM = {
-      creatine: "hex",
-      "benchmark-creatine": "hex",
-      "clean-isolate": "drops",
-      "gold-whey-isolate-freak": "hex",
-      "premium-gold-whey-freak": "hex",
-      "nitra-isolate-freak": "hex",
-      "fizzy-whey": "bubbles",
-      frotein: "citrus",
-    },
-    MAKER =
+  // Surface, second swatch colour and macro photograph, keyed by flKey().
+  const flavours = {
+    "belgian chocolate": ["#713a23", "#c98251", "belgian"],
+    "double rich chocolate": ["#2c130d", "#743822", "double-rich"],
+    "rich chocolate": ["#4e2517", "#ae6136", "rich-cocoa"],
+    chocolate: ["#5f3020", "#bd7850", "chocolate"],
+    "chocolate hazelnut": ["#713718", "#e2ad6b", "hazelnut"],
+    "chocolate brownie": ["#381a12", "#8a492d", "brownie"],
+    "chocolate peanut butter": ["#683319", "#eaa351", "peanut-butter"],
+    "cafe latte": ["#e5ba8d", "#754126", "latte"],
+    "arabica coffee": ["#482312", "#c57a39", "arabica"],
+    "vanilla cream": ["#ffedc5", "#cba16a", "vanilla"],
+    "strawberry milkshake": ["#ffb7c5", "#db3654", "strawberry-shake"],
+    strawberry: ["#ac1424", "#ff6872", "strawberry"],
+    "albion strawberry": ["#99132a", "#fc5c52", "albion"],
+    "strawberry kiwi": ["#ff998d", "#91b62f", "strawberry-kiwi"],
+    "smooth banana cream": ["#ffe38b", "#e4ac33", "banana"],
+    "cookie and cream": ["#efe4d3", "#291a16", "cookies"],
+    "rocky road": ["#49271e", "#ffe9d2", "rocky-road"],
+    "mango magic": ["#ffb51b", "#f47d09", "mango"],
+    "malai kulfi": ["#fce4a3", "#899541", "kulfi"],
+    "sex on the beach": ["#ff9368", "#c71439", "peach-cranberry"],
+    "watermelon lime": ["#b11432", "#a4d84f", "watermelon-lime"],
+    "arctic blast": ["#9de7f6", "#128ba7", "ice"],
+    "tigers blood": ["#870b1b", "#fff1dc", "tiger"],
+    unflavoured: ["#f6f3ec", "#d1cbc1", "powder"],
+    cola: ["#46210f", "#cc762b", "cola"],
+    "mango orange": ["#ffa72c", "#ff7313", "mango-orange"],
+  };
+  const fixedFlavours = {
+    creatine: "unflavoured",
+    "benchmark-creatine": "unflavoured",
+    "clean-isolate": "rich chocolate",
+    "gold-whey-isolate-freak": "rich chocolate",
+    "premium-gold-whey-freak": "belgian chocolate",
+    "nitra-isolate-freak": "rich chocolate",
+    "fizzy-whey": "cola",
+    frotein: "mango orange",
+  };
+  var MAKER =
       "Made in India. Manufactured and packed by BigMuscles Nutrition Private Limited, Plot No. 23, Sector 27C, Faridabad, Haryana 121003. FSSAI Lic. No. 1082399900199.",
     INFO = {
       "premium-gold-whey": {
@@ -1048,7 +1015,7 @@
     };
   function hxProdCols(p) {
     var f = firstOpt(p),
-      hex = (f && isPlain(f)) || !flCol(p, f) ? (CUT[pnames(p)[0]] || {}).a || "#d9b872" : flCol(p, f)[0],
+      hex = isPlain(f) ? (CUT[pnames(p)[0]] || {}).a || "#d9b872" : flCol(p, f)[0],
       o = hxLch(hex);
     return hxCols(o[2], clamp(o[1] * 0.62, 0.05, 0.125));
   }
@@ -2945,460 +2912,17 @@
     D.addEventListener("bm:home", function () {
       homeRing && (homeRing.measure(), homeRing.place());
     }));
-  var MT_K = ' fill="#000" fill-opacity=".3"';
-  function mtRep(n, f) {
-    var o = "",
-      i;
-    for (i = 0; i < n; i++) o += f(i);
-    return o;
-  }
-  var MT_SYM = {
-      crumbA:
-        '<path d="M-36-4L-26-22-8-18 6-32 26-24 36-4 28 10 34 26 12 32-6 22-24 32-36 14Z" fill="#000" fill-opacity=".38" stroke="#000" stroke-opacity=".38" stroke-width="3" stroke-linejoin="round"/><g fill="currentColor" fill-opacity=".3"><circle cx="-13" cy="-5" r="2.8"/><circle cx="9" cy="5" r="2.3"/><circle cx="-3" cy="17" r="2.1"/><circle cx="17" cy="-12" r="2"/></g>',
-      crumbB:
-        '<path d="M-32-20L-8-32 16-26 34-10 28 12 32 28 4 34-16 24-34 26-30 4Z" fill="#000" fill-opacity=".38" stroke="#000" stroke-opacity=".38" stroke-width="3" stroke-linejoin="round"/><g fill="currentColor" fill-opacity=".3"><circle cx="-13" cy="-5" r="2.8"/><circle cx="9" cy="5" r="2.3"/><circle cx="-3" cy="17" r="2.1"/><circle cx="17" cy="-12" r="2"/></g>',
-      crumbC:
-        '<path d="M-24-8L-8-28 14-20 26 0 12 22-14 22Z" fill="#000" fill-opacity=".38" stroke="#000" stroke-opacity=".38" stroke-width="3" stroke-linejoin="round"/><g fill="currentColor" fill-opacity=".3"><circle cx="-6" cy="-4" r="2.4"/><circle cx="8" cy="8" r="2"/></g>',
-      crumbL:
-        '<path d="M-32-2Q-26-26-4-26Q20-30 30-10Q38 12 16 24Q-8 34-26 20Q-36 10-32-2Z" fill="currentColor" fill-opacity=".66"/><path d="M-22-4Q-16-18 0-18" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>',
-      speck: '<circle r="7" fill="currentColor" fill-opacity=".62"/>',
-      chunk:
-        '<rect x="-28" y="-28" width="56" height="56" rx="7" fill="#000" fill-opacity=".38"/><path d="M-24 22V-24H22" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-15" y="-15" width="30" height="30" rx="3" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>',
-      chunkB:
-        '<rect x="-42" y="-24" width="84" height="48" rx="7" fill="#000" fill-opacity=".38"/><path d="M-38 20V-20H38" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-32" y="-14" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><rect x="4" y="-14" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>',
-      shave:
-        '<path d="M-36 10Q-24-30 8-26Q32-22 36 8Q18-8 0-4Q-20 0-36 10Z" fill="#000" fill-opacity=".38" stroke="currentColor" stroke-opacity=".34" stroke-width="3" stroke-linejoin="round"/>',
-      bean:
-        '<ellipse rx="25" ry="36"' +
-        MT_K +
-        '/><path d="M0-33C-13-14 13 14 0 33" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>',
-      hazel:
-        '<circle r="30"' +
-        MT_K +
-        '/><path d="M-19-17Q0-33 19-17Q0-9-19-17Z" fill="currentColor" fill-opacity=".45"/><circle cx="-10" cy="7" r="4" fill="currentColor" fill-opacity=".3"/>',
-      peanut:
-        '<path d="M0-37C-20-37-25-15-15-5C-27 6-22 37 0 37C22 37 27 6 15-5C25-15 20-37 0-37Z"' +
-        MT_K +
-        '/><g fill="currentColor" fill-opacity=".34"><circle cx="-8" cy="-20" r="2.4"/><circle cx="7" cy="-12" r="2.4"/><circle cx="-6" cy="16" r="2.4"/><circle cx="9" cy="24" r="2.4"/></g>',
-      marsh:
-        '<rect x="-26" y="-26" width="52" height="52" rx="17" fill="currentColor" fill-opacity=".4"/><rect x="-17" y="-17" width="34" height="34" rx="11" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>',
-      berry:
-        '<path d="M0 38C-30 16-38-8-22-24-10-34 0-26 0-26S10-34 22-24C38-8 30 16 0 38Z" fill="currentColor" fill-opacity=".48"/><path d="M-15-28 0-18 15-28 5-37 0-30-5-37Z"' +
-        MT_K +
-        "/><g" +
-        MT_K +
-        '><circle cx="-10" cy="-6" r="2.4"/><circle cx="8" cy="-8" r="2.4"/><circle cx="-2" cy="6" r="2.4"/><circle cx="-12" cy="12" r="2.4"/><circle cx="9" cy="14" r="2.4"/><circle cx="0" cy="24" r="2.4"/></g>',
-      kiwi:
-        '<circle r="34" fill="currentColor" fill-opacity=".2"/><circle r="34" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="5"/><circle r="8" fill="currentColor" fill-opacity=".5"/>' +
-        mtRep(10, function (i) {
-          return '<ellipse cy="-19" rx="2.2" ry="4" transform="rotate(' + i * 36 + ')"' + MT_K + "/>";
-        }),
-      lime:
-        '<circle r="34" fill="currentColor" fill-opacity=".2"/><circle r="34" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="4"/>' +
-        mtRep(8, function (i) {
-          return (
-            '<path d="M0 0V-29" transform="rotate(' +
-            i * 45 +
-            ')" stroke="currentColor" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>'
-          );
-        }),
-      melon:
-        '<path d="M-40-14A40 40 0 0 0 40-14Z" fill="currentColor" fill-opacity=".34"/><path d="M-40-14A40 40 0 0 0 40-14" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/><g' +
-        MT_K +
-        '><ellipse cx="-16" cy="4" rx="2.6" ry="4.4" transform="rotate(-20 -16 4)"/><ellipse cx="0" cy="12" rx="2.6" ry="4.4"/><ellipse cx="16" cy="4" rx="2.6" ry="4.4" transform="rotate(20 16 4)"/><ellipse cx="-4" cy="-2" rx="2.6" ry="4.4"/></g>',
-      banana:
-        '<circle r="31" fill="currentColor" fill-opacity=".26"/><circle r="31" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="4"/><circle r="11" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2.5"/>' +
-        mtRep(5, function (i) {
-          return '<circle cy="-20" r="2.2" transform="rotate(' + i * 72 + ')"' + MT_K + "/>";
-        }),
-      sparkle:
-        '<path d="M0-42Q3-5 42 0Q3 5 0 42Q-3 5-42 0Q-3-5 0-42Z" fill="currentColor" fill-opacity=".6"/>',
-      pista:
-        '<ellipse rx="17" ry="24" fill="currentColor" fill-opacity=".36"/><path d="M0-22C-6-6-6 6 0 22" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>',
-      flake:
-        '<path d="M0-38V38M-33-19L33 19M-33 19L33-19" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>',
-      shard:
-        '<path d="M0-40L24 16-16 32Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/>',
-      bubble:
-        '<circle r="30" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".46" stroke-width="3"/><path d="M-17-12A22 22 0 0 1-4-23" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>',
-      claw: mtRep(3, function (i) {
-        return (
-          '<path d="M-26-40Q-10-10-24 40Q0-6-14-40Z" transform="translate(' +
-          (i * 24 - 24) +
-          " " +
-          (i === 1 ? -4 : 0) +
-          ')"' +
-          MT_K +
-          "/>"
-        );
-      }),
-      flower:
-        mtRep(5, function (i) {
-          return (
-            '<ellipse cy="-17" rx="9" ry="17" transform="rotate(' +
-            i * 72 +
-            ')" fill="currentColor" fill-opacity=".36"/>'
-          );
-        }) +
-        '<circle r="5"' +
-        MT_K +
-        "/>",
-      hexa: '<path d="M0-38 33-19V19L0 38-33 19V-19Z" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/>',
-      drop: '<path d="M0-40C16-14 28-2 28 14A28 28 0 0 1-28 14C-28-2-16-14 0-40Z" fill="currentColor" fill-opacity=".4"/><path d="M-14 8A15 15 0 0 0-6 22" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>',
-      leaf: '<path d="M-38 22Q-22-34 38-38 34 20-38 22Z" fill="currentColor" fill-opacity=".34"/><path d="M-34 20Q0-6 30-32" fill="none" stroke="#000" stroke-opacity=".26" stroke-width="3"/>',
-    },
-    MT_SZ = {
-      crumbA: [52, 84],
-      crumbB: [52, 84],
-      crumbC: [40, 64],
-      crumbL: [46, 76],
-      speck: [9, 18],
-      chunk: [46, 72],
-      chunkB: [62, 94],
-      shave: [52, 84],
-      bean: [46, 72],
-      hazel: [44, 68],
-      peanut: [46, 72],
-      marsh: [42, 64],
-      berry: [46, 74],
-      kiwi: [50, 78],
-      lime: [48, 76],
-      melon: [58, 90],
-      banana: [48, 72],
-      sparkle: [24, 54],
-      pista: [40, 62],
-      flake: [42, 66],
-      shard: [40, 64],
-      bubble: [28, 72],
-      claw: [60, 90],
-      flower: [44, 68],
-      hexa: [46, 82],
-      drop: [42, 66],
-      leaf: [54, 88],
-    },
-    MT_FAM = {
-      crumbs: {
-        n: 16,
-        el: [
-          ["crumbA", 3],
-          ["crumbB", 3],
-          ["crumbC", 2],
-          ["crumbL", 4],
-          ["speck", 3],
-        ],
-      },
-      chunks: {
-        n: 14,
-        el: [
-          ["chunk", 4],
-          ["chunkB", 2],
-          ["shave", 3],
-          ["speck", 1],
-        ],
-      },
-      hazel: {
-        n: 14,
-        el: [
-          ["hazel", 5],
-          ["chunk", 2],
-          ["shave", 2],
-          ["speck", 1],
-        ],
-      },
-      peanut: {
-        n: 14,
-        el: [
-          ["peanut", 5],
-          ["chunk", 2],
-          ["shave", 2],
-          ["speck", 1],
-        ],
-      },
-      rocky: {
-        n: 14,
-        el: [
-          ["marsh", 4],
-          ["hazel", 2],
-          ["chunk", 3],
-          ["speck", 1],
-        ],
-      },
-      beans: {
-        n: 14,
-        el: [
-          ["bean", 6],
-          ["speck", 1],
-        ],
-      },
-      latte: {
-        n: 14,
-        el: [
-          ["bean", 4],
-          ["bubble", 3],
-          ["speck", 2],
-        ],
-      },
-      vanilla: {
-        n: 18,
-        el: [
-          ["flower", 3],
-          ["speck", 7],
-          ["sparkle", 2],
-        ],
-      },
-      berries: {
-        n: 14,
-        el: [
-          ["berry", 5],
-          ["speck", 3],
-        ],
-      },
-      kiwi: {
-        n: 14,
-        el: [
-          ["kiwi", 4],
-          ["berry", 2],
-          ["speck", 3],
-        ],
-      },
-      banana: {
-        n: 14,
-        el: [
-          ["banana", 5],
-          ["speck", 3],
-          ["sparkle", 1],
-        ],
-      },
-      mango: {
-        n: 14,
-        el: [
-          ["leaf", 4],
-          ["sparkle", 4],
-          ["lime", 2],
-        ],
-      },
-      pista: {
-        n: 18,
-        el: [
-          ["pista", 8],
-          ["sparkle", 2],
-          ["speck", 4],
-        ],
-      },
-      tropical: {
-        n: 14,
-        el: [
-          ["bubble", 5],
-          ["lime", 2],
-          ["sparkle", 2],
-          ["leaf", 1],
-        ],
-      },
-      melon: {
-        n: 14,
-        el: [
-          ["melon", 4],
-          ["lime", 3],
-          ["speck", 2],
-        ],
-      },
-      ice: {
-        n: 14,
-        el: [
-          ["flake", 5],
-          ["shard", 4],
-          ["sparkle", 2],
-        ],
-      },
-      tiger: {
-        n: 14,
-        el: [
-          ["berry", 3],
-          ["drop", 3],
-          ["melon", 2],
-          ["speck", 2],
-        ],
-      },
-      hex: {
-        n: 14,
-        el: [
-          ["hexa", 6],
-          ["speck", 1],
-        ],
-      },
-      drops: {
-        n: 14,
-        el: [
-          ["drop", 6],
-          ["bubble", 2],
-        ],
-      },
-      bubbles: { n: 16, el: [["bubble", 7]] },
-      citrus: {
-        n: 12,
-        el: [
-          ["lime", 5],
-          ["leaf", 2],
-          ["sparkle", 1],
-        ],
-      },
-    },
-    mtN = 0,
-    mtReady = !1;
-  function mtRand(seed) {
-    var a = seed >>> 0;
-    return function () {
-      a = (a + 1831565813) >>> 0;
-      var t = a;
-      return (
-        (t = Math.imul(t ^ (t >>> 15), t | 1)),
-        (t ^= t + Math.imul(t ^ (t >>> 7), t | 61)),
-        ((t ^ (t >>> 14)) >>> 0) / 4294967296
-      );
-    };
-  }
-  function mtPlace(fam, T, k, seed, share) {
-    var d = MT_FAM[fam],
-      rnd = mtRand(seed),
-      pool = [],
-      out = [],
-      n = Math.max(4, Math.round(d.n * share)),
-      i,
-      j,
-      t;
-    for (
-      d.el.forEach(function (e) {
-        for (var w = 0; w < e[1]; w++) pool.push(e[0]);
-      }),
-        i = 0;
-      i < n;
-      i++
-    ) {
-      var key = pool[Math.floor(rnd() * pool.length)],
-        sz = MT_SZ[key],
-        s = (sz[0] + rnd() * (sz[1] - sz[0])) * k,
-        ok = !1,
-        x = 0,
-        y = 0;
-      for (t = 0; t < 50 && !ok; t++)
-        for (x = rnd() * T, y = rnd() * T, ok = !0, j = 0; j < out.length; j++) {
-          var dx = Math.abs(x - out[j].x),
-            dy = Math.abs(y - out[j].y);
-          if (
-            ((dx = Math.min(dx, T - dx)),
-            (dy = Math.min(dy, T - dy)),
-            Math.sqrt(dx * dx + dy * dy) < (s + out[j].s) * 0.62)
-          ) {
-            ok = !1;
-            break;
-          }
-        }
-      ok && out.push({ k: key, s, x, y, r: Math.round(rnd() * 360) });
+  // Load only the current product's textures so the wipe captures both images.
+  function flavourBackdrop(p) {
+    const photos = new Set((p.fl || [""]).map(f => flCol(p, f)[2]));
+    const active = flCol(p, pdp.opt)[2];
+    let html = '<div class="pfx" aria-hidden="true">';
+    for (const photo of photos) {
+      if (!photo) continue;
+      html += '<img alt="" src="assets/flavours/' + photo + '.webp" data-texture="' + photo +
+        '" fetchpriority="' + (photo === active ? 'high' : 'low') + '">';
     }
-    return out;
-  }
-  function mtSVG(fam, T, k, seed, share, cls) {
-    var id = "mtp" + mtN++,
-      g = "";
-    return (
-      mtPlace(fam, T, k, seed, share).forEach(function (e) {
-        var xs = [0],
-          ys = [0],
-          m = e.s * 0.75;
-        (e.x < m ? xs.push(T) : e.x > T - m && xs.push(-T),
-          e.y < m ? ys.push(T) : e.y > T - m && ys.push(-T),
-          xs.forEach(function (ox) {
-            ys.forEach(function (oy) {
-              g +=
-                '<use href="#mt-' +
-                e.k +
-                '" x="' +
-                (-e.s / 2).toFixed(1) +
-                '" y="' +
-                (-e.s / 2).toFixed(1) +
-                '" width="' +
-                e.s.toFixed(1) +
-                '" height="' +
-                e.s.toFixed(1) +
-                '" transform="translate(' +
-                (e.x + ox).toFixed(1) +
-                " " +
-                (e.y + oy).toFixed(1) +
-                ") rotate(" +
-                e.r +
-                ')"/>';
-            });
-          }));
-      }),
-      '<svg class="pfx__v pfx__v--' +
-        cls +
-        '" width="100%" height="100%" aria-hidden="true" focusable="false"><defs><pattern id="' +
-        id +
-        '" width="' +
-        T +
-        '" height="' +
-        T +
-        '" patternUnits="userSpaceOnUse">' +
-        g +
-        '</pattern></defs><rect width="100%" height="100%" fill="url(#' +
-        id +
-        ')"/></svg>'
-    );
-  }
-  function mtMarkup(fam) {
-    var seed = 7,
-      i;
-    for (i = 0; i < fam.length; i++) seed = (seed * 31 + fam.charCodeAt(i)) >>> 0;
-    return (
-      mtReady ||
-        ((mtReady = !0),
-        D.body.insertAdjacentHTML(
-          "beforeend",
-          '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
-            Object.keys(MT_SYM)
-              .map(function (key) {
-                return (
-                  '<symbol id="mt-' +
-                  key +
-                  '" viewBox="-50 -50 100 100" overflow="visible">' +
-                  MT_SYM[key] +
-                  "</symbol>"
-                );
-              })
-              .join("") +
-            "</defs></svg>",
-        )),
-      mtSVG(fam, 400, 1, seed, 1, "a") + mtSVG(fam, 640, 2, seed + 11, 0.4, "b")
-    );
-  }
-  function mtHTML() {
-    return '<i class="pfx" aria-hidden="true" data-f=""><i class="pfx__g"></i><i class="pfx__s"></i><i class="pfx__s"></i></i>';
-  }
-  function mtPaint(p, opt, t, instant) {
-    var host = pdpEl ? $(".pfx", pdpEl) : null;
-    if (host) {
-      var plain = isPlain(opt),
-        fam = plain ? "" : FLM[flKey(opt)] || PM[p.id] || "",
-        pg = t.bg,
-        ink = hexRGB(flCol(p, opt)[1]).map(function (v, i) {
-          return Math.round(v * 0.78 + pg[i] * 0.22);
-        });
-      if (
-        (instant && host.classList.add("nofx"),
-        setNums(["--sr", "--sg", "--sb"], ink),
-        host.classList.toggle("off", plain),
-        host.getAttribute("data-f") !== fam)
-      ) {
-        host.setAttribute("data-f", fam);
-        var sl = host.querySelectorAll(".pfx__s"),
-          on = sl[0].classList.contains("on") ? sl[0] : sl[1].classList.contains("on") ? sl[1] : null,
-          nx = on === sl[0] ? sl[1] : sl[0];
-        (fam && (nx.innerHTML = mtMarkup(fam)),
-          nx.classList.toggle("on", !!fam),
-          on && on.classList.remove("on"));
-      }
-      instant && (host.offsetWidth, host.classList.remove("nofx"));
-    }
+    return html + '</div>';
   }
   function esc(s) {
     return String(s)
@@ -3983,9 +3507,6 @@
   }
   var fxOn = !1,
     tone = null,
-    LMIN = 0.34,
-    LMAX = 0.5,
-    CMAX = 0.13,
     cs0 = getComputedStyle(root),
     cssN = function (n, d) {
       var v = parseFloat(cs0.getPropertyValue(n));
@@ -4006,42 +3527,12 @@
       .trim();
   }
   function flCol(p, f) {
-    var c = f ? FLC[flKey(f)] : null;
-    if ((c || (c = PCOL[p.id]), !c)) {
-      var a = (CUT[pnames(p)[0]] || {}).a || "#d9b872";
-      c = [a, a];
-    }
-    return c;
+    const key = flKey(f) || fixedFlavours[p.id];
+    return Object.hasOwn(flavours, key) ? flavours[key] : ["#f3eee6", "#87735d"];
   }
   function hexRGB(h) {
     var v = parseInt(h.slice(1), 16);
     return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
-  }
-  function toHSL(c) {
-    var r = c[0] / 255,
-      g = c[1] / 255,
-      b = c[2] / 255,
-      mx = Math.max(r, g, b),
-      mn = Math.min(r, g, b),
-      l = (mx + mn) / 2,
-      d = mx - mn,
-      h = 0,
-      s = 0;
-    return (
-      d &&
-        ((s = d / (1 - Math.abs(2 * l - 1))),
-        (h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4),
-        (h *= 60)),
-      [h, s, l]
-    );
-  }
-  function fromHSL(h, s, l) {
-    var a = s * Math.min(l, 1 - l),
-      f = function (n) {
-        var k = (n + h / 30) % 12;
-        return Math.round((l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255);
-      };
-    return [f(0), f(8), f(4)];
   }
   function relLum(c) {
     var f = function (v) {
@@ -4054,73 +3545,11 @@
       y = relLum(b);
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   }
-  function toOK(c) {
-    var f = function (v) {
-        return ((v /= 255), v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-      },
-      r = f(c[0]),
-      g = f(c[1]),
-      b = f(c[2]),
-      l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b),
-      m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
-      q = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b),
-      L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * q,
-      A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * q,
-      B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * q;
-    return [L, Math.sqrt(A * A + B * B), ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360];
-  }
-  function fromOK(L, C, h) {
-    for (var rgb, k = 0; ; ) {
-      var A = C * Math.cos((h * Math.PI) / 180),
-        B = C * Math.sin((h * Math.PI) / 180),
-        l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3),
-        m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3),
-        q = Math.pow(L - 0.0894841775 * A - 1.291485548 * B, 3);
-      if (
-        ((rgb = [
-          4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q,
-          -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q,
-          -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * q,
-        ]),
-        (rgb[0] >= -5e-4 &&
-          rgb[0] <= 1.0005 &&
-          rgb[1] >= -5e-4 &&
-          rgb[1] <= 1.0005 &&
-          rgb[2] >= -5e-4 &&
-          rgb[2] <= 1.0005) ||
-          C <= 0 ||
-          k++ > 80)
-      )
-        break;
-      C -= 0.002;
-    }
-    return rgb.map(function (v) {
-      return (
-        (v = clamp(v, 0, 1)),
-        Math.floor(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055) + 0.5)
-      );
-    });
-  }
-  function flatTone(hex) {
-    for (
-      var o = toOK(hexRGB(hex)),
-        L = clamp(o[0], LMIN, LMAX),
-        C = Math.min(o[1], CMAX),
-        c = fromOK(L, C, o[2]),
-        n = 0,
-        hs = toHSL(c),
-        ts = clamp(hs[1] * 0.75, 0.15, 0.6),
-        fg,
-        soft;
-      (fg = fromHSL(hs[0], ts, 0.94)),
-        (soft = [0, 1, 2].map(function (k) {
-          return fg[k] * 0.86 + c[k] * 0.14;
-        })),
-        !((contrast(c, fg) >= 4.8 && contrast(c, soft) >= 4.55) || n++ > 90);
-
-    )
-      ((L -= 0.005), (c = fromOK(L, C, o[2])));
-    return { bg: c, fg };
+  function flavourTone(hex) {
+    const bg = hexRGB(hex);
+    const ink = [28, 17, 12], cream = [255, 249, 242];
+    const light = contrast(bg, ink) > contrast(bg, cream);
+    return { bg, fg: light ? ink : cream, light };
   }
   function setNums(names, c) {
     for (var i = 0; i < 3; i++) root.style.setProperty(names[i], c[i]);
@@ -4136,9 +3565,9 @@
       wait ? (themeT = setTimeout(put, wait)) : put();
     }
   }
-  var PLAIN = { bg: [255, 255, 255], fg: [11, 11, 12], light: !0 };
   function paintPD(p, opt, cut, wait) {
-    var t = isPlain(opt) ? PLAIN : flatTone(flCol(p, opt)[0]),
+    var [surface, , texture] = flCol(p, opt),
+      t = flavourTone(surface),
       instant = cut || !tone;
     (instant && root.classList.add("notx"),
       setNums(["--pr", "--pg", "--pb"], t.bg),
@@ -4147,7 +3576,7 @@
       instant && (root.offsetWidth, root.classList.remove("notx")),
       (tone = t),
       (fxOn = !0),
-      mtPaint(p, opt, t, instant),
+      $$(".pfx img", pdpEl).forEach(img => img.classList.toggle("on", img.dataset.texture === texture)),
       setTheme(t.bg, wait));
   }
   function unpaintPD() {
@@ -4777,7 +4206,7 @@
     );
   }
   function renderPDP(p, want) {
-    pdp = { id: p.id, opt: optFromSlug(p, want) || firstOpt(p), q: 1 };
+    pdp = { id: p.id, opt: optFromSlug(p, want) || firstOpt(p) || p.fl?.[0] || "", q: 1 };
     var cat = catById[p.c[0]],
       save = p.m > p.p ? p.m - p.p : 0,
       h = "";
@@ -4792,7 +4221,7 @@
         '</span></nav><div class="pp">'),
       (h +=
         '<div class="pp__g"><div class="plw">' +
-        mtHTML() +
+        flavourBackdrop(p) +
         badgeHTML(p) +
         pdStage(p) +
         '</div></div><div class="pp__i">'),

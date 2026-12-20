@@ -5323,7 +5323,7 @@ body[data-view="pdp"] .dock {
   display: none;
 }
 .pf .cu .cu__p > img {
-  filter: none;
+  filter: drop-shadow(0 12px 16px #1b0a003d);
 }
 .pf .cu__sh,
 #pdp .pair .cu__sh {
@@ -5339,67 +5339,33 @@ body[data-view="pdp"] .dock {
 }
 .pfx {
   position: absolute;
-  z-index: 0;
-  display: block;
   pointer-events: none;
-  inset: -3% calc(var(--g) * -1) -1%;
-  color: rgb(var(--sr) var(--sg) var(--sb));
-  -webkit-mask-image: radial-gradient(ellipse 58% 50% at 50% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 58% 50% at 50% 50%, #000 62%, transparent 100%);
-  transition: opacity var(--pd) var(--pe);
+  overflow: hidden;
+  inset: -5% calc(-1 * var(--g)) -2%;
+  mask-image: linear-gradient(transparent, black 22%, black 74%, transparent);
 }
-.pfx.off {
-  opacity: 0;
-}
-.pfx__g {
+.pfx img {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: radial-gradient(
-    ellipse 62% 58% at 50% 52%,
-    rgb(var(--sr) var(--sg) var(--sb) / 0.4),
-    rgb(var(--sr) var(--sg) var(--sb) / 0.2) 55%,
-    transparent 100%
-  );
-}
-.pfx__s {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  opacity: 0;
-  transition: opacity var(--pd) var(--pe);
-}
-.pfx__s.on {
-  opacity: 1;
-}
-.pfx.nofx,
-.pfx.nofx .pfx__s {
-  transition: none;
-}
-.pfx__v {
-  position: absolute;
-  left: 0;
-  top: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
-  overflow: hidden;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--pd) var(--pe);
 }
-.pfx__v--b {
-  opacity: 0.55;
-  -webkit-filter: blur(3.5px);
-  filter: blur(3.5px);
+.pfx img.on {
+  opacity: 0.84;
 }
 @media (min-width: 900px) {
   .pfx {
-    inset: -6% -8% -4% calc(var(--g) * -1);
-    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%);
-    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%);
+    inset: -5% -9% -2% calc(-1 * var(--g));
+    mask-image: linear-gradient(transparent, black 25%, black 71%, transparent),
+      linear-gradient(to right, transparent, black 16%, black 75%, transparent);
+    mask-composite: intersect;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pfx img { transition: none; }
 }
 .mega__f {
   grid-template-columns: 44% 1fr;
@@ -5493,21 +5459,6 @@ body[data-view="pdp"] .dock {
   inherits: true;
   initial-value: 224;
 }
-@property --sr {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 233;
-}
-@property --sg {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 224;
-}
-@property --sb {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 204;
-}
 :root {
   --pd: 0.9s;
   --pe: cubic-bezier(0.4, 0, 0.2, 1);
@@ -5517,12 +5468,9 @@ body[data-view="pdp"] .dock {
     --pb var(--pd) var(--pe),
     --tr var(--pd) var(--pe),
     --tg var(--pd) var(--pe),
-    --tb var(--pd) var(--pe),
-    --sr var(--pd) var(--pe),
-    --sg var(--pd) var(--pe),
-    --sb var(--pd) var(--pe);
+    --tb var(--pd) var(--pe);
 }
-:root.notx {
+:root.rm, :root.notx {
   transition: none !important;
 }
 :root {
@@ -6153,9 +6101,8 @@ body[data-view="pdp"] .foot .big {
 .pill.out {
   border-color: var(--line);
 }
-.pill.out .fsw {
-  filter: grayscale(1);
-  opacity: 0.55;
+.pill.out:not([aria-checked="true"]) .fsw {
+  opacity: 0.75;
 }
 .pill.out .nm {
   text-decoration: line-through;
@@ -6247,15 +6194,15 @@ html.pd-light body[data-view="pdp"] :is(#pdp, .top:not(.mm), .sbar, .foot) {
   --wine: #7d1429;
   --wine-hi: #9a1c37;
   --wine-lo: #5a0f1e;
-  --muted: #68686b;
-  --soft: #38383b;
-  --fg-2: #38383b;
+  --muted: rgb(var(--tr) var(--tg) var(--tb) / 0.87);
+  --soft: rgb(var(--tr) var(--tg) var(--tb) / 0.91);
+  --fg-2: var(--soft);
   --line: rgba(11, 11, 12, 0.12);
   --line-strong: rgba(11, 11, 12, 0.3);
 }
 html.pd-light #pdp .lbl {
   --line-strong: rgba(11, 11, 12, 0.3);
-  --muted: #68686b;
+  --muted: var(--soft);
 }
 html.pd-light #pdp .stars {
   background: #0b0b0c29;
