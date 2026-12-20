@@ -1,53 +1,30 @@
 # BigMuscles Nutrition
 
-Live site: https://bigmuscles-nutrition.fahisfaris08.workers.dev/
+A responsive storefront and private order desk built with JavaScript, Cloudflare Workers and a SQLite-backed Durable Object. This unofficial portfolio project runs in **test mode**. The sample inventory, prices and delivery examples are illustrative. No money is collected and no parcels are dispatched.
 
-Published using Cloudflare Workers Static Assets through the dashboard's
-static file upload flow. To update the live site, run `npm run build`,
-open the `bigmuscles-nutrition` Worker in Cloudflare, choose New deployment,
-and upload the contents of `dist`.
+## Run the store
 
-Mobile review covered browser viewports of 320×568, 390×844, 640×360, and
-667×375. The landscape header stays on one line, and the short-screen bag
-uses the full height with compact footer actions so its item controls remain
-accessible. Search, flavour selection, quantity changes, sorting, stock
-filtering, and demo checkout were exercised on the live site. These checks
-used browser emulation, without testing on physical iOS or Android devices.
+Use Node.js 24. On Windows, double-click **Start Store.cmd** and leave the window open. On other systems, run `npm ci` followed by `npm run dev`.
 
-## Cloudflare Pages
+- [Storefront](http://127.0.0.1:5180/) supports search, filters, flavour selection, a saved bag and checkout.
+- [Store admin](http://127.0.0.1:5180/admin) uses the private key generated on first start. Copy only the value after `ADMIN_TOKEN=` from the local `.dev.vars` file. Keep it private. The admin tab forgets the key on reload.
+- Demo stock starts at 25 per available variant and zero for sold-out variants. Stacks have independent stock. Local changes persist in `.wrangler/store`.
+- Test a payment with **Buy now → Simulate online payment → Place test order → Simulate payment**. For cash on delivery, use the default option. Test orders use a fixed sample address. Check **My orders** in the footer on the same browser.
+- Use **Products** to create a product with an existing pack photo or edit pricing, copy and stock by flavour. Pause sales to keep the page visible and disable purchases. Reload the storefront after changes. Existing variant names are fixed to preserve order history.
+- Use **Orders** to pack, ship with a tracking reference, confirm delivery and cash collection, or cancel before shipment. Cancellation returns reserved units. Refunds for real payments require separate processing in Razorpay.
 
-Run `npm run build` to prepare the `dist` folder for Cloudflare Pages.
-The file `BigMuscles-Cloudflare-Pages.zip` contains the same deployable site
-with `index.html` at the archive root.
+## How it works
 
-For Direct Upload, open Workers & Pages in the Cloudflare dashboard, create a
-Pages application, and upload this ZIP or the `dist` folder. Choose a project
-name and deploy. Cloudflare provides the live URL after deployment.
+The Worker handles `/api/*`. The browser never sets the final price or confirms a real payment. The store checks every variant, quantity and price and reserves inventory in the same transaction as the order. Repeated requests with the same checkout token return the original receipt. Customer receipts exclude address and contact information. Test and live databases use different object names.
 
-For a Git-connected Pages project, use `npm run build` as the build command
-and `dist` as the output directory. No framework preset is needed.
+The catalogue starts from `catalog.js`. Further changes live in SQLite. Product pages use hash routes such as `#/p/premium-gold-whey`. Direct file previews only support browsing. Uploading `dist` alone omits the backend.
 
-Open `index.html` directly in a browser. Keep `styles.css`, `app.js`, and the
-`assets` folder alongside it.
+## Deployment and live prerequisites
 
-For a local web server, run `npm run dev` with Node.js installed and open
-[the homepage](http://127.0.0.1:5173/). No package installation or build step
-is required. Press Ctrl+C to stop the server.
+Run `npm run build` and `npx wrangler deploy --dry-run` to verify the bundle. For an authenticated Cloudflare account, deploy the Worker, assets and bindings together using Wrangler. Set a unique production `ADMIN_TOKEN` secret of at least 32 random characters. Never upload the local key or private settings as static files. The checked-in configuration always selects demo mode.
 
-## Editing the site
+Before a real launch, confirm the catalogue, seller details, tax-inclusive prices, delivery coverage, returns and privacy terms. Replace concept copy and official-store links with the seller’s verified information. Configure `STORE_MODE=live`, `STORE_ORIGIN` (HTTPS origin without trailing slash), `SELLER`, `SUPPORT_EMAIL`, `DELIVERY_TERMS`, `RETURNS` and a flat `SHIPPING_INR` amount. The live database starts with zero available units. Load verified stock through admin. Enable `COD=enabled` only if cash delivery is supported.
 
-- `index.html` contains the homepage, navigation, bag, and footer.
-- `styles.css` controls the typography, responsive layouts, and transitions.
-- `app.js` contains the catalogue, rendering, animation, and interaction code.
-  Search for `CATS` to edit categories, `P = [` to edit products, and
-  `BEST_IDS` to change the homepage carousel.
-- `assets/cut` contains product images, `assets/img` contains photography, and
-  `assets/fonts` contains the local fonts.
+For online checkout set server-side secrets `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` for an activated merchant. The Worker creates a [hosted payment link](https://razorpay.com/docs/api/payments/payment-links/create-standard/) for 30 minutes, then [checks its status](https://razorpay.com/docs/api/payments/payment-links/fetch-id-standard/) on receipt lookup and via a scheduled alarm. Verify a real provider round trip before launch. Automated emails, carrier booking, tax invoices and automated refunds are outside this demo.
 
-Shop and product URLs use hash routes such as `#/shop` and
-`#/p/premium-gold-whey`. The bag is stored locally in the browser.
-
-This is an unofficial design concept. Product details, prices, reviews, and
-availability come from the supplied export. Checkout, stock alerts, and the
-scratch-card reveal are demonstrations. Links to the official store and
-support channels open external services.
+All third-party names, photographs and product information retain their original ownership. The scratch-card interaction is a visual demo.

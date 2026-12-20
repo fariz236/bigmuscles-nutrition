@@ -1,5 +1,6 @@
-(function () {
+(async function () {
   "use strict";
+  const store = await loadStore();
   var D = document,
     W = window,
     root = D.documentElement;
@@ -125,7 +126,7 @@
         id: "fizzy",
         n: "Fizzy & Clear",
         t: ["Fizzy &", "Clear."],
-        l: "Light, juice-style protein. Both are sold out right now.",
+        l: "Light, juice-style protein.",
         img: ["fizzy-whey", "frotein"],
         lead: "fizzy-whey",
       },
@@ -167,550 +168,51 @@
   // Catalogue fields include n (name), p (price in INR), m (MRP), fl (flavours),
   // flx (sold-out flavours), so (sold out), and img (filename without .webp).
   var NOTE = "Full nutrition information, ingredients and batch details are on the back of the real pack.",
-    P = [
-      {
-        id: "premium-gold-whey",
-        off: "premium-gold-whey-protein-1",
-        n: "Premium Gold Whey",
-        t: "Premium Gold Whey Protein | 25g Protein | Informed Choice",
-        c: ["whey"],
-        p: 1699,
-        m: 2699,
-        r: 5,
-        avg: 4.75,
-        rv: 1858,
-        img: "premium-gold-whey",
-        d: "25 g protein · 11 g EAAs · 0 g added sugar",
-        pack: "1 kg",
-        mark: "Informed Choice",
-        lead: "A 1 kg tub of whey protein powder. Ultra filtered and fast absorbing, made with clean ingredients. The pack carries the Informed Choice mark: regularly tested for banned substances.",
-        rows: [
-          ["Protein", "25 g"],
-          ["EAAs", "11 g"],
-          ["Added sugar", "0 g"],
-        ],
-        cl: ["Ultra filtered. Fast absorbing.", "Made with clean ingredients."],
-        fl: [
-          "Belgian Chocolate",
-          "Double Rich Chocolate",
-          "Cafe Latte",
-          "Vanilla Creme",
-          "Strawberry Milkshake",
-          "Smooth Banana Cream",
-          "Cookie & Cream",
-          "Rocky Road",
-          "Mango Magic",
-          "Malai Kulfi",
-        ],
-        flx: ["Smooth Banana Cream", "Rocky Road"],
-        emi: "Pay ₹1 now, then ₹566 a month for 3 months. 0% EMI on UPI.",
-        lab: 7,
-        dist: [1541, 200, 88, 19, 10],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "karnage",
-        off: "karnage",
-        n: "Karnage",
-        t: "Karnage",
-        c: ["pre"],
-        p: 1199,
-        m: 1999,
-        r: 5,
-        rv: 1010,
-        img: "karnage",
-        d: "King of pre-workouts",
-        lead: "The pre-workout the pack calls the king of pre-workouts. Pick a flavour below. The full label is on the official store.",
-        cl: ["King of pre-workouts"],
-        fl: ["Sex on the Beach", "Watermelon Lime", "Arctic Blast"],
-        pair: ["premium-gold-whey", "creatine", "freak"],
-      },
-      {
-        id: "nitra-isolate",
-        off: "nitra-isolate-whey-protein",
-        n: "Nitra Isolate",
-        t: "Nitra Isolate Whey Protein | 32g Isolate Protein",
-        c: ["whey"],
-        p: 1899,
-        m: 2999,
-        r: 5,
-        rv: 394,
-        img: "nitra-isolate",
-        d: "32 g protein · 10 g EAAs",
-        pack: "1 kg",
-        lead: "100% whey protein isolate. Ultra filtered, pure and fast absorbing, made with clean ingredients.",
-        rows: [
-          ["Protein", "32 g"],
-          ["EAAs", "10 g"],
-          ["Added sugar", "0 g"],
-        ],
-        cl: [
-          "100% whey protein isolate",
-          "Ultra filtered. Pure and fast absorbing.",
-          "Made with clean ingredients.",
-        ],
-        fl: [
-          "Rich Chocolate",
-          "Chocolate Hazelnut",
-          "Strawberry",
-          "Malai Kulfi",
-          "Cafe Latte",
-          "Chocolate Brownie",
-        ],
-        pair: ["creatine", "freak", "karnage-black"],
-      },
-      {
-        id: "gold-whey-isolate",
-        off: "gold-whey-isolate",
-        n: "Gold Whey Isolate",
-        t: "Gold Whey Isolate | 33g Isolate Protein",
-        c: ["whey"],
-        p: 2099,
-        m: 3549,
-        r: 4.5,
-        rv: 98,
-        img: "gold-whey-isolate",
-        d: "33 g protein · 11 g EAAs",
-        pack: "1 kg",
-        lead: "Isolate protein powder. Ultra filtered and fast absorbing, made with clean ingredients.",
-        rows: [
-          ["Protein", "33 g"],
-          ["EAAs", "11 g"],
-          ["BCAA", "5 g"],
-        ],
-        cl: ["Ultra filtered. Fast absorbing.", "Made with clean ingredients."],
-        fl: ["Rich Chocolate", "Arabica Coffee", "Albion Strawberry", "Belgian Chocolate"],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "creatine",
-        off: "creatine-1",
-        n: "Creatine",
-        t: "Creatine | 100% Premium Creatine Monohydrate",
-        c: ["creatine"],
-        p: 199,
-        m: 325,
-        r: 5,
-        rv: 670,
-        img: "creatine",
-        d: "3 g per serving · 33 servings",
-        pack: "102 g",
-        lead: "100% premium creatine monohydrate. Micronized for superior mixability. Unflavoured.",
-        rows: [
-          ["Creatine", "3 g"],
-          ["Servings", "33"],
-        ],
-        cl: ["Micronized", "Superior mixability", "Unflavoured"],
-        emi: "Pay ₹99 now, then pay the rest in 2 EMIs.",
-        pair: ["premium-gold-whey", "nitra-isolate", "karnage"],
-      },
-      {
-        id: "karnage-black",
-        off: "karnage-black",
-        n: "Karnage Black",
-        t: "Karnage Black",
-        c: ["pre"],
-        p: 1499,
-        m: 2299,
-        r: 5,
-        rv: 520,
-        img: "karnage-black",
-        d: "The end of pre-workouts",
-        lead: "Karnage in black. The pack calls it the end of pre-workouts. Pick a flavour below. The full label is on the official store.",
-        cl: ["The end of pre-workouts"],
-        fl: ["Tiger's Blood", "Arctic Blast", "Sex on the Beach"],
-        pair: ["premium-gold-whey", "creatine", "freak"],
-      },
-      {
-        id: "nitric-whey",
-        off: "nitric-whey-protein",
-        n: "Nitric Whey",
-        t: "Nitric Whey Protein",
-        c: ["whey"],
-        p: 2999,
-        m: 4199,
-        r: 5,
-        rv: 552,
-        img: "nitric-whey",
-        d: "27 g protein · 12 g EAAs",
-        lead: "Whey protein isolate as the primary source. Rich chocolate.",
-        rows: [
-          ["Protein", "27 g"],
-          ["EAAs", "12 g"],
-          ["Glutamine", "4.4 g"],
-        ],
-        cl: ["Whey protein isolate as the primary source", "Rich chocolate"],
-        fl: ["Rich Chocolate", "Cafe Latte"],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "clean-performance",
-        off: "clean-protein-performance-whey",
-        n: "Clean Performance Whey",
-        t: "Clean Protein | Performance Whey",
-        c: ["benchmark", "whey"],
-        p: 3499,
-        m: 3599,
-        r: 4.5,
-        rv: 34,
-        img: "clean-performance",
-        d: "25 g protein · 8 natural ingredients",
-        pack: "1 kg",
-        mark: "Benchmark Series",
-        lead: "Benchmark Series. 25 g of protein from 8 natural ingredients only, in rich chocolate. For muscle support and recovery.",
-        rows: [
-          ["Protein", "25 g"],
-          ["Natural ingredients", "8"],
-          ["Servings", "27"],
-        ],
-        cl: ["Rich chocolate", "For muscle support and recovery"],
-        fl: ["Rich Chocolate", "Malai Kulfi"],
-        pair: ["creatine", "karnage-black", "freak"],
-      },
-      {
-        id: "freak",
-        off: "freak",
-        n: "Freak",
-        t: "Freak | High Stim Pre-Workout",
-        c: ["pre"],
-        p: 475,
-        m: 649,
-        r: 5,
-        rv: 195,
-        img: "freak",
-        d: "High-stim pre-workout · 16 servings",
-        lead: "A high-stim pre-workout. Murder your workout. 16 servings.",
-        rows: [["Servings", "16"]],
-        cl: ["High-stim pre-workout"],
-        fl: ["Sex on the Beach", "Tiger's Blood", "Strawberry Kiwi"],
-        emi: "Pay ₹1 now, then pay the rest in 2 EMIs.",
-        pair: ["premium-gold-whey", "nitra-isolate", "gold-whey-isolate"],
-      },
-      {
-        id: "real-mass-gainer",
-        off: "real-mass-gainer",
-        n: "Real Mass Gainer",
-        t: "Real Mass Gainer",
-        c: ["gainers"],
-        p: 729,
-        m: 1199,
-        r: 5,
-        rv: 251,
-        img: "real-mass-gainer",
-        d: "High-protein mass gainer",
-        lead: "A high-protein muscle mass gainer.",
-        cl: ["High-protein muscle mass gainer"],
-        fl: [
-          "Chocolate",
-          "Double Rich Chocolate",
-          "Chocolate Peanut Butter",
-          "Cookie and Cream",
-          "Malai Kulfi",
-        ],
-        flx: ["Double Rich Chocolate", "Chocolate Peanut Butter", "Cookie and Cream", "Malai Kulfi"],
-        pair: ["creatine", "mamoth-gainer"],
-      },
-      {
-        id: "mamoth-gainer",
-        off: "mamoth-gainer",
-        n: "Mamoth Gainer",
-        t: "Mamoth Gainer",
-        c: ["gainers"],
-        p: 899,
-        m: 1549,
-        r: 5,
-        rv: 331,
-        img: "mamoth-gainer",
-        d: "Mass gainer",
-        lead: "A mass gainer for adding size. Full label on the official store.",
-        cl: ["Mass gainer"],
-        fl: ["Belgian Chocolate", "Cookie & Cream", "Cafe Latte"],
-        pair: ["creatine", "real-mass-gainer"],
-      },
-      {
-        id: "impact-whey",
-        off: "impact-whey-clean-recovery-better-absorption-everyday-performance-copy",
-        n: "Impact Whey",
-        t: "Impact Whey | Clean Recovery | Better Absorption | Everyday Performance",
-        c: ["whey"],
-        p: 1149,
-        m: 1799,
-        r: 5,
-        img: "impact-whey",
-        d: "Recovery · Performance · Endurance",
-        lead: "Whey protein concentrate with whey protein isolate and ProHydrolase enzyme. Blind tested and third-party certified.",
-        cl: [
-          "Whey protein concentrate + isolate",
-          "ProHydrolase enzyme",
-          "Blind tested and third-party certified",
-        ],
-        fl: ["Belgian Chocolate", "Malai Kulfi", "Cookie & Cream"],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "purely-whey",
-        off: "purely-whey",
-        n: "Purely Whey",
-        t: "Purely Whey",
-        c: ["whey"],
-        p: 999,
-        m: 1599,
-        r: 5,
-        rv: 88,
-        img: "purely-whey",
-        d: "All killer, no filler",
-        lead: "All killer, no filler. Full label on the official store.",
-        cl: ["All killer, no filler"],
-        fl: ["Unflavoured", "Cookie & Cream", "Double Rich Chocolate"],
-        flx: ["Unflavoured", "Cookie & Cream"],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "benchmark-creatine",
-        off: "benchmark-creatine",
-        n: "Benchmark Creatine",
-        t: "Benchmark Creatine Monohydrate",
-        c: ["creatine", "benchmark"],
-        p: 325,
-        m: 649,
-        r: 5,
-        img: "benchmark-creatine",
-        d: "Micronized · 33 servings",
-        mark: "Benchmark Series",
-        lead: "Micronized creatine monohydrate, unflavoured. 3 g per serving, 33 servings.",
-        rows: [
-          ["Creatine", "3 g"],
-          ["Servings", "33"],
-        ],
-        cl: ["Micronized", "Unflavoured"],
-        note: "The photograph is an AI render of the pack, so label text in it is not the real label.",
-        pair: ["premium-gold-whey", "nitra-isolate", "karnage-black"],
-      },
-      {
-        id: "nitra-edge",
-        off: "clean-nitra-edge",
-        n: "Nitra Edge",
-        t: "Nitra Edge | Clean Protein",
-        c: ["benchmark", "whey"],
-        p: 3799,
-        m: 3849,
-        r: 4.5,
-        rv: 15,
-        img: "nitra-edge",
-        d: "32 g protein · 3 g creatine",
-        pack: "1 kg",
-        mark: "Benchmark Series",
-        lead: "Benchmark Series. 32 g of protein and 3 g of creatine, with a bromelain enzyme.",
-        rows: [
-          ["Protein", "32 g"],
-          ["Creatine", "3 g"],
-        ],
-        cl: ["Personal best", "With bromelain enzyme"],
-        fl: ["Rich Chocolate", "Malai Kulfi"],
-        pair: ["creatine", "karnage-black", "freak"],
-      },
-      {
-        id: "clean-isolate",
-        off: "clean-protein-100-isolate",
-        n: "Clean Isolate 100%",
-        t: "Clean Protein | 100% Isolate",
-        c: ["benchmark", "whey"],
-        p: 5999,
-        m: 6149,
-        r: 4.5,
-        rv: 20,
-        img: "clean-isolate",
-        d: "29 g protein · 6 natural ingredients",
-        pack: "1 kg",
-        mark: "Benchmark Series",
-        lead: "Benchmark Series. Ultra pure, fast absorbing isolate: 29 g of protein from 6 natural ingredients, in rich chocolate.",
-        rows: [
-          ["Protein", "29 g"],
-          ["Natural ingredients", "6"],
-        ],
-        cl: ["Ultra pure, fast absorbing protein", "Rich chocolate"],
-        pair: ["creatine", "karnage-black", "freak"],
-      },
-      {
-        id: "clean-whey",
-        off: "clean-protein-100-whey",
-        n: "Clean Whey 100%",
-        t: "Clean Protein | 100% Whey",
-        c: ["benchmark", "whey"],
-        p: 4499,
-        m: 4749,
-        r: 4.5,
-        rv: 19,
-        img: "clean-whey",
-        d: "27 g protein · 7 natural ingredients",
-        pack: "1 kg",
-        mark: "Benchmark Series",
-        lead: "Benchmark Series. 27 g of protein from 7 natural ingredients, in rich chocolate.",
-        rows: [
-          ["Protein", "27 g"],
-          ["Natural ingredients", "7"],
-        ],
-        cl: ["Rich chocolate"],
-        fl: ["Rich Chocolate", "Malai Kulfi"],
-        pair: ["creatine", "karnage-black", "freak"],
-      },
-      {
-        id: "gold-whey-isolate-freak",
-        off: "gold-whey-isolate-freak",
-        n: "Gold Whey Isolate + Freak",
-        t: "Gold Whey Isolate + Freak",
-        c: ["stacks"],
-        p: 2349,
-        m: 4198,
-        r: 5,
-        img: ["gold-whey-isolate", "freak"],
-        d: "Isolate with a high-stim pre-workout",
-        lead: "Two products in one order: Gold Whey Isolate and Freak.",
-        stack: ["gold-whey-isolate", "freak"],
-        pair: ["creatine", "karnage"],
-      },
-      {
-        id: "premium-gold-whey-freak",
-        off: "premium-gold-whey-belgian-chocolate-creatine-unflavoured-copy",
-        n: "Premium Gold Whey + Freak",
-        t: "Premium Gold Whey + Freak",
-        c: ["stacks"],
-        p: 1999,
-        m: 3348,
-        r: 5,
-        img: ["premium-gold-whey", "freak"],
-        d: "Whey with a high-stim pre-workout",
-        lead: "Two products in one order: Premium Gold Whey and Freak.",
-        stack: ["premium-gold-whey", "freak"],
-        pair: ["creatine", "karnage"],
-      },
-      {
-        id: "nitra-isolate-freak",
-        off: "nitra-isolate-freak",
-        n: "Nitra Isolate + Freak",
-        t: "Nitra Isolate + Freak",
-        c: ["stacks"],
-        p: 2149,
-        m: 3648,
-        r: 5,
-        img: ["nitra-isolate", "freak"],
-        d: "Isolate with a high-stim pre-workout",
-        lead: "Two products in one order: Nitra Isolate and Freak.",
-        stack: ["nitra-isolate", "freak"],
-        pair: ["creatine", "karnage"],
-      },
-      {
-        id: "fizzy-whey",
-        off: "fizzy-whey",
-        n: "Fizzy Whey",
-        t: "Fizzy Whey | Cola",
-        c: ["fizzy"],
-        p: 1899,
-        m: 2349,
-        r: 5,
-        rv: 8,
-        so: 1,
-        img: "fizzy-whey",
-        d: "Sparkling protein · Cola",
-        lead: "A light, crisp and sparkling protein and electrolyte drink. Cola, 80% clean isolate.",
-        cl: ["Light, crisp and sparkling", "Protein and electrolyte drink", "Cola"],
-        pair: ["premium-gold-whey", "nitra-isolate"],
-      },
-      {
-        id: "frotein",
-        off: "proteins-frotien",
-        n: "Frotein",
-        t: "Frotein | Mango Orange",
-        c: ["fizzy"],
-        p: 1399,
-        m: 0,
-        r: 5,
-        rv: 63,
-        so: 1,
-        img: "frotein",
-        d: "Juicy whey · Mango orange",
-        lead: "Refreshingly delicious juicy whey. Mango orange flavour.",
-        cl: ["Refreshingly delicious juicy whey", "Mango orange"],
-        pair: ["premium-gold-whey", "nitra-isolate"],
-      },
-    ],
-    byId = {};
+    P = store.products,
+    byId = Object.create(null);
   P.forEach(function (p, i) {
     ((byId[p.id] = p), (p.i = i), (p.pc = p.m > p.p ? Math.round(((p.m - p.p) / p.m) * 100) : 0));
   });
-  var FLC = {
-      "belgian chocolate": ["#663b29", "#e2a468"],
-      "double rich chocolate": ["#602831", "#cf7358"],
-      "rich chocolate": ["#69394c", "#c98a58"],
-      chocolate: ["#6c4439", "#d6a273"],
-      "chocolate hazelnut": ["#6d4113", "#e3b16d"],
-      "chocolate brownie": ["#4c3026", "#b5683e"],
-      "chocolate peanut butter": ["#745415", "#f0c776"],
-      "cafe latte": ["#625245", "#f1dcc0"],
-      "arabica coffee": ["#473b28", "#b98a5c"],
-      "vanilla cream": ["#776434", "#fff6df"],
-      "strawberry milkshake": ["#873f5d", "#ffd0de"],
-      strawberry: ["#90363c", "#ff8fa9"],
-      "albion strawberry": ["#8a3348", "#ff8da5"],
-      "strawberry kiwi": ["#753968", "#a8d94f"],
-      "smooth banana cream": ["#656900", "#fff3ad"],
-      "cookie and cream": ["#395172", "#e9e0cc"],
-      "rocky road": ["#583463", "#d89c6c"],
-      "mango magic": ["#794900", "#ffd36a"],
-      "malai kulfi": ["#1c6048", "#f3e7c6"],
-      "sex on the beach": ["#984424", "#ff7aa4"],
-      "watermelon lime": ["#8c2f4d", "#a4d84f"],
-      "arctic blast": ["#185f81", "#aef0ff"],
-      "tigers blood": ["#7c2526", "#ff7a93"],
-      unflavoured: ["#e4e2de", "#ffffff"],
-    },
-    PCOL = {
-      creatine: ["#2d4e79", "#9db4c9"],
-      "benchmark-creatine": ["#695526", "#f4eee0"],
-      "clean-isolate": ["#814626", "#f0b98c"],
-      "gold-whey-isolate-freak": ["#6b5115", "#d94a3c"],
-      "premium-gold-whey-freak": ["#76541c", "#d94a3c"],
-      "nitra-isolate-freak": ["#2b4880", "#d94a3c"],
-      "fizzy-whey": ["#904018", "#ffb48a"],
-      frotein: ["#865903", "#ffd98a"],
-    },
-    FLM = {
-      "belgian chocolate": "chunks",
-      "double rich chocolate": "chunks",
-      "rich chocolate": "chunks",
-      chocolate: "chunks",
-      "chocolate hazelnut": "hazel",
-      "chocolate brownie": "chunks",
-      "chocolate peanut butter": "peanut",
-      "cafe latte": "latte",
-      "arabica coffee": "beans",
-      "vanilla cream": "vanilla",
-      "strawberry milkshake": "berries",
-      strawberry: "berries",
-      "albion strawberry": "berries",
-      "strawberry kiwi": "kiwi",
-      "smooth banana cream": "banana",
-      "cookie and cream": "crumbs",
-      "rocky road": "rocky",
-      "mango magic": "mango",
-      "malai kulfi": "pista",
-      "sex on the beach": "tropical",
-      "watermelon lime": "melon",
-      "arctic blast": "ice",
-      "tigers blood": "tiger",
-      unflavoured: "",
-    },
-    PM = {
-      creatine: "hex",
-      "benchmark-creatine": "hex",
-      "clean-isolate": "drops",
-      "gold-whey-isolate-freak": "hex",
-      "premium-gold-whey-freak": "hex",
-      "nitra-isolate-freak": "hex",
-      "fizzy-whey": "bubbles",
-      frotein: "citrus",
-    },
-    MAKER =
+  // Background and swatch colours, keyed by flKey().
+  const flavours = {
+    "belgian chocolate": ["#713a23", "#c98251"],
+    "double rich chocolate": ["#2c130d", "#743822"],
+    "rich chocolate": ["#4e2517", "#ae6136"],
+    chocolate: ["#5f3020", "#bd7850"],
+    "chocolate hazelnut": ["#713718", "#e2ad6b"],
+    "chocolate brownie": ["#381a12", "#8a492d"],
+    "chocolate peanut butter": ["#683319", "#eaa351"],
+    "cafe latte": ["#e5ba8d", "#754126"],
+    "arabica coffee": ["#482312", "#c57a39"],
+    "vanilla cream": ["#ffedc5", "#cba16a"],
+    "strawberry milkshake": ["#ffb7c5", "#db3654"],
+    strawberry: ["#ac1424", "#ff6872"],
+    "albion strawberry": ["#99132a", "#fc5c52"],
+    "strawberry kiwi": ["#ff998d", "#91b62f"],
+    "smooth banana cream": ["#ffe38b", "#e4ac33"],
+    "cookie and cream": ["#efe4d3", "#291a16"],
+    "rocky road": ["#49271e", "#ffe9d2"],
+    "mango magic": ["#ffb51b", "#f47d09"],
+    "malai kulfi": ["#fce4a3", "#899541"],
+    "sex on the beach": ["#ff9368", "#c71439"],
+    "watermelon lime": ["#b11432", "#a4d84f"],
+    "arctic blast": ["#9de7f6", "#128ba7"],
+    "tigers blood": ["#870b1b", "#fff1dc"],
+    unflavoured: ["#f6f3ec", "#d1cbc1"],
+    cola: ["#46210f", "#cc762b"],
+    "mango orange": ["#ffa72c", "#ff7313"],
+  };
+  const fixedFlavours = {
+    creatine: "unflavoured",
+    "benchmark-creatine": "unflavoured",
+    "clean-isolate": "rich chocolate",
+    "gold-whey-isolate-freak": "rich chocolate",
+    "premium-gold-whey-freak": "belgian chocolate",
+    "nitra-isolate-freak": "rich chocolate",
+    "fizzy-whey": "cola",
+    frotein: "mango orange",
+  };
+  var MAKER =
       "Made in India. Manufactured and packed by BigMuscles Nutrition Private Limited, Plot No. 23, Sector 27C, Faridabad, Haryana 121003. FSSAI Lic. No. 1082399900199.",
     INFO = {
       "premium-gold-whey": {
@@ -1135,8 +637,9 @@
       sv.forEach(function (l) {
         l &&
           byId[l.id] &&
-          !byId[l.id].so &&
-          l.q > 0 &&
+          !isOut(byId[l.id], l.o) &&
+          (byId[l.id].fl || [""]).includes(l.o || "") &&
+          Number.isInteger(l.q) && l.q > 0 &&
           bag.push({ k: l.id + "|" + (l.o || ""), id: l.id, o: l.o || "", q: Math.min(l.q | 0, 20) });
       });
   } catch {}
@@ -1192,7 +695,7 @@
       pop && (elBagN.classList.remove("pop"), elBagN.offsetWidth, elBagN.classList.add("pop")),
       ($("#bagC").textContent = n ? "(" + n + ")" : ""),
       ($("#bagT2").textContent = inr(bagTotal())),
-      ($("#checkout").disabled = !n),
+      ($("#checkout").disabled = !n || store.offline),
       elBag.classList.toggle("is-empty", !n),
       !bag.length)
     ) {
@@ -1274,7 +777,8 @@
   function addToBag(id, o, q) {
     var p = byId[id];
     if (!(!p || p.so)) {
-      ((o = o || ""), (q = q || 1));
+      ((o = o || firstOpt(p)), (q = q || 1));
+      if (isOut(p, o)) return;
       var k = id + "|" + o,
         l = bag.filter(function (x) {
           return x.k === k;
@@ -1317,12 +821,6 @@
         closeCo(!0);
         return;
       }
-      if (t.closest("[data-co-go]")) {
-        ((coStep = 1), (coBody.innerHTML = coHTML()));
-        var hd = $("#coT", coBody);
-        hd && hd.focus();
-        return;
-      }
       if (t.closest("[data-co-shop]")) {
         var same = location.hash === "#/shop";
         (closeBag(!same), same || (location.hash = "#/shop"));
@@ -1338,49 +836,12 @@
       closeAll();
     }));
 
-  // Checkout preview. No order or payment is submitted.
-  var elCo = $("#bagCo"),
-    coBody = $("#coBody"),
-    coStep = 0;
-  function coHTML() {
-    if (coStep === 1)
-      return (
-        '<div class="co__done"><span class="co__ok">' +
-        ico("check") +
-        '</span><h2 id="coT" tabindex="-1">Demo complete</h2><p>No order was placed and nothing was charged. In the live build, the secure Shopify checkout takes over from here.</p><div class="co__acts"><button class="btn" type="button" data-co-shop>Keep shopping</button><a class="link" href="https://www.bigmusclesnutrition.com/" target="_blank" rel="noopener"><span>Open the official store</span></a></div></div>'
-      );
-    var n = bagCount(),
-      lines = bag
-        .map(function (l) {
-          var q = byId[l.id];
-          return (
-            '<li><span class="th">' +
-            plate(q, !1, !1) +
-            '</span><span class="tx"><b>' +
-            esc(q.n) +
-            '</b><span class="s">' +
-            esc(l.o || q.d) +
-            " · Qty " +
-            l.q +
-            '</span></span><span class="p">' +
-            inr(q.p * l.q) +
-            "</span></li>"
-          );
-        })
-        .join("");
-    return (
-      '<h2 class="co__t" id="coT" tabindex="-1">Checkout <small>preview</small></h2><div class="co__scroll"><ul class="co__list" aria-label="Your order">' +
-      lines +
-      '</ul><dl class="co__tot"><div><dt>Subtotal · ' +
-      n +
-      (n === 1 ? " item" : " items") +
-      "</dt><dd>" +
-      inr(bagTotal()) +
-      '</dd></div><div><dt>Taxes</dt><dd>Included</dd></div><div><dt>Shipping</dt><dd>Calculated at checkout</dd></div></dl><div class="co__demo">' +
-      ico("lock") +
-      '<div><b>Demo checkout</b><p>This is a design concept. No payment is taken and no details are asked for here. The live build opens the secure Shopify checkout at this step.</p></div></div></div><div class="co__acts"><button class="btn" type="button" data-co-go>Continue (demo)</button></div>'
-    );
-  }
+  var elCo = $("#bagCo");
+  const checkout = createCheckout({
+    store, byId, esc, inr, plate, getBag: () => bag,
+    clearBag: () => { bag = []; saveBag(); renderBag(); },
+    show: () => { openBag(); setCo(true); }
+  });
   function setCo(on) {
     (elBag.classList.toggle("co-on", on),
       elCo.setAttribute("aria-hidden", on ? "false" : "true"),
@@ -1390,18 +851,16 @@
   }
   function openCo() {
     bag.length &&
-      ((coStep = 0),
-      (coBody.innerHTML = coHTML()),
+      (checkout.open(),
       setCo(!0),
       setTimeout(function () {
-        var b = $("[data-co-go]", elCo);
+        var b = $("#coT", elCo);
         b && b.focus();
       }, 60));
   }
   function closeCo(focusBack) {
     elBag.classList.contains("co-on") &&
       (setCo(!1),
-      (coStep = 0),
       focusBack &&
         setTimeout(function () {
           var c = $("#checkout");
@@ -1424,7 +883,7 @@
               ? sr
               : null;
         if (layer) {
-          var f = $$("button,a[href],input", layer).filter(function (el) {
+          var f = $$("button,a[href],input,select", layer).filter(function (el) {
             return !el.disabled && el.offsetParent !== null;
           });
           if (f.length) {
@@ -1556,7 +1015,7 @@
     };
   function hxProdCols(p) {
     var f = firstOpt(p),
-      hex = (f && isPlain(f)) || !flCol(p, f) ? (CUT[pnames(p)[0]] || {}).a || "#d9b872" : flCol(p, f)[0],
+      hex = isPlain(f) ? (CUT[pnames(p)[0]] || {}).a || "#d9b872" : flCol(p, f)[0],
       o = hxLch(hex);
     return hxCols(o[2], clamp(o[1] * 0.62, 0.05, 0.125));
   }
@@ -3453,461 +2912,6 @@
     D.addEventListener("bm:home", function () {
       homeRing && (homeRing.measure(), homeRing.place());
     }));
-  var MT_K = ' fill="#000" fill-opacity=".3"';
-  function mtRep(n, f) {
-    var o = "",
-      i;
-    for (i = 0; i < n; i++) o += f(i);
-    return o;
-  }
-  var MT_SYM = {
-      crumbA:
-        '<path d="M-36-4L-26-22-8-18 6-32 26-24 36-4 28 10 34 26 12 32-6 22-24 32-36 14Z" fill="#000" fill-opacity=".38" stroke="#000" stroke-opacity=".38" stroke-width="3" stroke-linejoin="round"/><g fill="currentColor" fill-opacity=".3"><circle cx="-13" cy="-5" r="2.8"/><circle cx="9" cy="5" r="2.3"/><circle cx="-3" cy="17" r="2.1"/><circle cx="17" cy="-12" r="2"/></g>',
-      crumbB:
-        '<path d="M-32-20L-8-32 16-26 34-10 28 12 32 28 4 34-16 24-34 26-30 4Z" fill="#000" fill-opacity=".38" stroke="#000" stroke-opacity=".38" stroke-width="3" stroke-linejoin="round"/><g fill="currentColor" fill-opacity=".3"><circle cx="-13" cy="-5" r="2.8"/><circle cx="9" cy="5" r="2.3"/><circle cx="-3" cy="17" r="2.1"/><circle cx="17" cy="-12" r="2"/></g>',
-      crumbC:
-        '<path d="M-24-8L-8-28 14-20 26 0 12 22-14 22Z" fill="#000" fill-opacity=".38" stroke="#000" stroke-opacity=".38" stroke-width="3" stroke-linejoin="round"/><g fill="currentColor" fill-opacity=".3"><circle cx="-6" cy="-4" r="2.4"/><circle cx="8" cy="8" r="2"/></g>',
-      crumbL:
-        '<path d="M-32-2Q-26-26-4-26Q20-30 30-10Q38 12 16 24Q-8 34-26 20Q-36 10-32-2Z" fill="currentColor" fill-opacity=".66"/><path d="M-22-4Q-16-18 0-18" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>',
-      speck: '<circle r="7" fill="currentColor" fill-opacity=".62"/>',
-      chunk:
-        '<rect x="-28" y="-28" width="56" height="56" rx="7" fill="#000" fill-opacity=".38"/><path d="M-24 22V-24H22" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-15" y="-15" width="30" height="30" rx="3" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>',
-      chunkB:
-        '<rect x="-42" y="-24" width="84" height="48" rx="7" fill="#000" fill-opacity=".38"/><path d="M-38 20V-20H38" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-32" y="-14" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><rect x="4" y="-14" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>',
-      shave:
-        '<path d="M-36 10Q-24-30 8-26Q32-22 36 8Q18-8 0-4Q-20 0-36 10Z" fill="#000" fill-opacity=".38" stroke="currentColor" stroke-opacity=".34" stroke-width="3" stroke-linejoin="round"/>',
-      bean:
-        '<ellipse rx="25" ry="36"' +
-        MT_K +
-        '/><path d="M0-33C-13-14 13 14 0 33" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>',
-      hazel:
-        '<circle r="30"' +
-        MT_K +
-        '/><path d="M-19-17Q0-33 19-17Q0-9-19-17Z" fill="currentColor" fill-opacity=".45"/><circle cx="-10" cy="7" r="4" fill="currentColor" fill-opacity=".3"/>',
-      peanut:
-        '<path d="M0-37C-20-37-25-15-15-5C-27 6-22 37 0 37C22 37 27 6 15-5C25-15 20-37 0-37Z"' +
-        MT_K +
-        '/><g fill="currentColor" fill-opacity=".34"><circle cx="-8" cy="-20" r="2.4"/><circle cx="7" cy="-12" r="2.4"/><circle cx="-6" cy="16" r="2.4"/><circle cx="9" cy="24" r="2.4"/></g>',
-      marsh:
-        '<rect x="-26" y="-26" width="52" height="52" rx="17" fill="currentColor" fill-opacity=".4"/><rect x="-17" y="-17" width="34" height="34" rx="11" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>',
-      berry:
-        '<path d="M0 38C-30 16-38-8-22-24-10-34 0-26 0-26S10-34 22-24C38-8 30 16 0 38Z" fill="currentColor" fill-opacity=".48"/><path d="M-15-28 0-18 15-28 5-37 0-30-5-37Z"' +
-        MT_K +
-        "/><g" +
-        MT_K +
-        '><circle cx="-10" cy="-6" r="2.4"/><circle cx="8" cy="-8" r="2.4"/><circle cx="-2" cy="6" r="2.4"/><circle cx="-12" cy="12" r="2.4"/><circle cx="9" cy="14" r="2.4"/><circle cx="0" cy="24" r="2.4"/></g>',
-      kiwi:
-        '<circle r="34" fill="currentColor" fill-opacity=".2"/><circle r="34" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="5"/><circle r="8" fill="currentColor" fill-opacity=".5"/>' +
-        mtRep(10, function (i) {
-          return '<ellipse cy="-19" rx="2.2" ry="4" transform="rotate(' + i * 36 + ')"' + MT_K + "/>";
-        }),
-      lime:
-        '<circle r="34" fill="currentColor" fill-opacity=".2"/><circle r="34" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="4"/>' +
-        mtRep(8, function (i) {
-          return (
-            '<path d="M0 0V-29" transform="rotate(' +
-            i * 45 +
-            ')" stroke="currentColor" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>'
-          );
-        }),
-      melon:
-        '<path d="M-40-14A40 40 0 0 0 40-14Z" fill="currentColor" fill-opacity=".34"/><path d="M-40-14A40 40 0 0 0 40-14" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/><g' +
-        MT_K +
-        '><ellipse cx="-16" cy="4" rx="2.6" ry="4.4" transform="rotate(-20 -16 4)"/><ellipse cx="0" cy="12" rx="2.6" ry="4.4"/><ellipse cx="16" cy="4" rx="2.6" ry="4.4" transform="rotate(20 16 4)"/><ellipse cx="-4" cy="-2" rx="2.6" ry="4.4"/></g>',
-      banana:
-        '<circle r="31" fill="currentColor" fill-opacity=".26"/><circle r="31" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="4"/><circle r="11" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2.5"/>' +
-        mtRep(5, function (i) {
-          return '<circle cy="-20" r="2.2" transform="rotate(' + i * 72 + ')"' + MT_K + "/>";
-        }),
-      sparkle:
-        '<path d="M0-42Q3-5 42 0Q3 5 0 42Q-3 5-42 0Q-3-5 0-42Z" fill="currentColor" fill-opacity=".6"/>',
-      pista:
-        '<ellipse rx="17" ry="24" fill="currentColor" fill-opacity=".36"/><path d="M0-22C-6-6-6 6 0 22" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>',
-      flake:
-        '<path d="M0-38V38M-33-19L33 19M-33 19L33-19" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>',
-      shard:
-        '<path d="M0-40L24 16-16 32Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/>',
-      bubble:
-        '<circle r="30" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".46" stroke-width="3"/><path d="M-17-12A22 22 0 0 1-4-23" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>',
-      claw: mtRep(3, function (i) {
-        return (
-          '<path d="M-26-40Q-10-10-24 40Q0-6-14-40Z" transform="translate(' +
-          (i * 24 - 24) +
-          " " +
-          (i === 1 ? -4 : 0) +
-          ')"' +
-          MT_K +
-          "/>"
-        );
-      }),
-      flower:
-        mtRep(5, function (i) {
-          return (
-            '<ellipse cy="-17" rx="9" ry="17" transform="rotate(' +
-            i * 72 +
-            ')" fill="currentColor" fill-opacity=".36"/>'
-          );
-        }) +
-        '<circle r="5"' +
-        MT_K +
-        "/>",
-      hexa: '<path d="M0-38 33-19V19L0 38-33 19V-19Z" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/>',
-      drop: '<path d="M0-40C16-14 28-2 28 14A28 28 0 0 1-28 14C-28-2-16-14 0-40Z" fill="currentColor" fill-opacity=".4"/><path d="M-14 8A15 15 0 0 0-6 22" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>',
-      leaf: '<path d="M-38 22Q-22-34 38-38 34 20-38 22Z" fill="currentColor" fill-opacity=".34"/><path d="M-34 20Q0-6 30-32" fill="none" stroke="#000" stroke-opacity=".26" stroke-width="3"/>',
-    },
-    MT_SZ = {
-      crumbA: [52, 84],
-      crumbB: [52, 84],
-      crumbC: [40, 64],
-      crumbL: [46, 76],
-      speck: [9, 18],
-      chunk: [46, 72],
-      chunkB: [62, 94],
-      shave: [52, 84],
-      bean: [46, 72],
-      hazel: [44, 68],
-      peanut: [46, 72],
-      marsh: [42, 64],
-      berry: [46, 74],
-      kiwi: [50, 78],
-      lime: [48, 76],
-      melon: [58, 90],
-      banana: [48, 72],
-      sparkle: [24, 54],
-      pista: [40, 62],
-      flake: [42, 66],
-      shard: [40, 64],
-      bubble: [28, 72],
-      claw: [60, 90],
-      flower: [44, 68],
-      hexa: [46, 82],
-      drop: [42, 66],
-      leaf: [54, 88],
-    },
-    MT_FAM = {
-      crumbs: {
-        n: 16,
-        el: [
-          ["crumbA", 3],
-          ["crumbB", 3],
-          ["crumbC", 2],
-          ["crumbL", 4],
-          ["speck", 3],
-        ],
-      },
-      chunks: {
-        n: 14,
-        el: [
-          ["chunk", 4],
-          ["chunkB", 2],
-          ["shave", 3],
-          ["speck", 1],
-        ],
-      },
-      hazel: {
-        n: 14,
-        el: [
-          ["hazel", 5],
-          ["chunk", 2],
-          ["shave", 2],
-          ["speck", 1],
-        ],
-      },
-      peanut: {
-        n: 14,
-        el: [
-          ["peanut", 5],
-          ["chunk", 2],
-          ["shave", 2],
-          ["speck", 1],
-        ],
-      },
-      rocky: {
-        n: 14,
-        el: [
-          ["marsh", 4],
-          ["hazel", 2],
-          ["chunk", 3],
-          ["speck", 1],
-        ],
-      },
-      beans: {
-        n: 14,
-        el: [
-          ["bean", 6],
-          ["speck", 1],
-        ],
-      },
-      latte: {
-        n: 14,
-        el: [
-          ["bean", 4],
-          ["bubble", 3],
-          ["speck", 2],
-        ],
-      },
-      vanilla: {
-        n: 18,
-        el: [
-          ["flower", 3],
-          ["speck", 7],
-          ["sparkle", 2],
-        ],
-      },
-      berries: {
-        n: 14,
-        el: [
-          ["berry", 5],
-          ["speck", 3],
-        ],
-      },
-      kiwi: {
-        n: 14,
-        el: [
-          ["kiwi", 4],
-          ["berry", 2],
-          ["speck", 3],
-        ],
-      },
-      banana: {
-        n: 14,
-        el: [
-          ["banana", 5],
-          ["speck", 3],
-          ["sparkle", 1],
-        ],
-      },
-      mango: {
-        n: 14,
-        el: [
-          ["leaf", 4],
-          ["sparkle", 4],
-          ["lime", 2],
-        ],
-      },
-      pista: {
-        n: 18,
-        el: [
-          ["pista", 8],
-          ["sparkle", 2],
-          ["speck", 4],
-        ],
-      },
-      tropical: {
-        n: 14,
-        el: [
-          ["bubble", 5],
-          ["lime", 2],
-          ["sparkle", 2],
-          ["leaf", 1],
-        ],
-      },
-      melon: {
-        n: 14,
-        el: [
-          ["melon", 4],
-          ["lime", 3],
-          ["speck", 2],
-        ],
-      },
-      ice: {
-        n: 14,
-        el: [
-          ["flake", 5],
-          ["shard", 4],
-          ["sparkle", 2],
-        ],
-      },
-      tiger: {
-        n: 14,
-        el: [
-          ["berry", 3],
-          ["drop", 3],
-          ["melon", 2],
-          ["speck", 2],
-        ],
-      },
-      hex: {
-        n: 14,
-        el: [
-          ["hexa", 6],
-          ["speck", 1],
-        ],
-      },
-      drops: {
-        n: 14,
-        el: [
-          ["drop", 6],
-          ["bubble", 2],
-        ],
-      },
-      bubbles: { n: 16, el: [["bubble", 7]] },
-      citrus: {
-        n: 12,
-        el: [
-          ["lime", 5],
-          ["leaf", 2],
-          ["sparkle", 1],
-        ],
-      },
-    },
-    mtN = 0,
-    mtReady = !1;
-  function mtRand(seed) {
-    var a = seed >>> 0;
-    return function () {
-      a = (a + 1831565813) >>> 0;
-      var t = a;
-      return (
-        (t = Math.imul(t ^ (t >>> 15), t | 1)),
-        (t ^= t + Math.imul(t ^ (t >>> 7), t | 61)),
-        ((t ^ (t >>> 14)) >>> 0) / 4294967296
-      );
-    };
-  }
-  function mtPlace(fam, T, k, seed, share) {
-    var d = MT_FAM[fam],
-      rnd = mtRand(seed),
-      pool = [],
-      out = [],
-      n = Math.max(4, Math.round(d.n * share)),
-      i,
-      j,
-      t;
-    for (
-      d.el.forEach(function (e) {
-        for (var w = 0; w < e[1]; w++) pool.push(e[0]);
-      }),
-        i = 0;
-      i < n;
-      i++
-    ) {
-      var key = pool[Math.floor(rnd() * pool.length)],
-        sz = MT_SZ[key],
-        s = (sz[0] + rnd() * (sz[1] - sz[0])) * k,
-        ok = !1,
-        x = 0,
-        y = 0;
-      for (t = 0; t < 50 && !ok; t++)
-        for (x = rnd() * T, y = rnd() * T, ok = !0, j = 0; j < out.length; j++) {
-          var dx = Math.abs(x - out[j].x),
-            dy = Math.abs(y - out[j].y);
-          if (
-            ((dx = Math.min(dx, T - dx)),
-            (dy = Math.min(dy, T - dy)),
-            Math.sqrt(dx * dx + dy * dy) < (s + out[j].s) * 0.62)
-          ) {
-            ok = !1;
-            break;
-          }
-        }
-      ok && out.push({ k: key, s, x, y, r: Math.round(rnd() * 360) });
-    }
-    return out;
-  }
-  function mtSVG(fam, T, k, seed, share, cls) {
-    var id = "mtp" + mtN++,
-      g = "";
-    return (
-      mtPlace(fam, T, k, seed, share).forEach(function (e) {
-        var xs = [0],
-          ys = [0],
-          m = e.s * 0.75;
-        (e.x < m ? xs.push(T) : e.x > T - m && xs.push(-T),
-          e.y < m ? ys.push(T) : e.y > T - m && ys.push(-T),
-          xs.forEach(function (ox) {
-            ys.forEach(function (oy) {
-              g +=
-                '<use href="#mt-' +
-                e.k +
-                '" x="' +
-                (-e.s / 2).toFixed(1) +
-                '" y="' +
-                (-e.s / 2).toFixed(1) +
-                '" width="' +
-                e.s.toFixed(1) +
-                '" height="' +
-                e.s.toFixed(1) +
-                '" transform="translate(' +
-                (e.x + ox).toFixed(1) +
-                " " +
-                (e.y + oy).toFixed(1) +
-                ") rotate(" +
-                e.r +
-                ')"/>';
-            });
-          }));
-      }),
-      '<svg class="pfx__v pfx__v--' +
-        cls +
-        '" width="100%" height="100%" aria-hidden="true" focusable="false"><defs><pattern id="' +
-        id +
-        '" width="' +
-        T +
-        '" height="' +
-        T +
-        '" patternUnits="userSpaceOnUse">' +
-        g +
-        '</pattern></defs><rect width="100%" height="100%" fill="url(#' +
-        id +
-        ')"/></svg>'
-    );
-  }
-  function mtMarkup(fam) {
-    var seed = 7,
-      i;
-    for (i = 0; i < fam.length; i++) seed = (seed * 31 + fam.charCodeAt(i)) >>> 0;
-    return (
-      mtReady ||
-        ((mtReady = !0),
-        D.body.insertAdjacentHTML(
-          "beforeend",
-          '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
-            Object.keys(MT_SYM)
-              .map(function (key) {
-                return (
-                  '<symbol id="mt-' +
-                  key +
-                  '" viewBox="-50 -50 100 100" overflow="visible">' +
-                  MT_SYM[key] +
-                  "</symbol>"
-                );
-              })
-              .join("") +
-            "</defs></svg>",
-        )),
-      mtSVG(fam, 400, 1, seed, 1, "a") + mtSVG(fam, 640, 2, seed + 11, 0.4, "b")
-    );
-  }
-  function mtHTML() {
-    return '<i class="pfx" aria-hidden="true" data-f=""><i class="pfx__g"></i><i class="pfx__s"></i><i class="pfx__s"></i></i>';
-  }
-  function mtPaint(p, opt, t, instant) {
-    var host = pdpEl ? $(".pfx", pdpEl) : null;
-    if (host) {
-      var plain = isPlain(opt),
-        fam = plain ? "" : FLM[flKey(opt)] || PM[p.id] || "",
-        pg = t.bg,
-        ink = hexRGB(flCol(p, opt)[1]).map(function (v, i) {
-          return Math.round(v * 0.78 + pg[i] * 0.22);
-        });
-      if (
-        (instant && host.classList.add("nofx"),
-        setNums(["--sr", "--sg", "--sb"], ink),
-        host.classList.toggle("off", plain),
-        host.getAttribute("data-f") !== fam)
-      ) {
-        host.setAttribute("data-f", fam);
-        var sl = host.querySelectorAll(".pfx__s"),
-          on = sl[0].classList.contains("on") ? sl[0] : sl[1].classList.contains("on") ? sl[1] : null,
-          nx = on === sl[0] ? sl[1] : sl[0];
-        (fam && (nx.innerHTML = mtMarkup(fam)),
-          nx.classList.toggle("on", !!fam),
-          on && on.classList.remove("on"));
-      }
-      instant && (host.offsetWidth, host.classList.remove("nofx"));
-    }
-  }
   function esc(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -4491,9 +3495,6 @@
   }
   var fxOn = !1,
     tone = null,
-    LMIN = 0.34,
-    LMAX = 0.5,
-    CMAX = 0.13,
     cs0 = getComputedStyle(root),
     cssN = function (n, d) {
       var v = parseFloat(cs0.getPropertyValue(n));
@@ -4514,42 +3515,21 @@
       .trim();
   }
   function flCol(p, f) {
-    var c = f ? FLC[flKey(f)] : null;
-    if ((c || (c = PCOL[p.id]), !c)) {
-      var a = (CUT[pnames(p)[0]] || {}).a || "#d9b872";
-      c = [a, a];
-    }
-    return c;
+    const key = flKey(f) || fixedFlavours[p.id];
+    return Object.hasOwn(flavours, key) ? flavours[key] : ["#f3eee6", "#87735d"];
+  }
+  function flavourMotif(p, f) {
+    const key = flKey(f) || fixedFlavours[p.id] || "";
+    if (/chocolate|brownie|hazelnut|peanut|cookie|rocky/.test(key)) return "chocolate";
+    if (/coffee|latte|cola/.test(key)) return "coffee";
+    if (/arctic|ice|unflavoured/.test(key)) return "ice";
+    if (/vanilla|cream|kulfi/.test(key)) return "cream";
+    if (/strawberry|mango|banana|melon|kiwi|tiger|beach|orange/.test(key)) return "fruit";
+    return p.stack ? "chocolate" : "cream";
   }
   function hexRGB(h) {
     var v = parseInt(h.slice(1), 16);
     return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
-  }
-  function toHSL(c) {
-    var r = c[0] / 255,
-      g = c[1] / 255,
-      b = c[2] / 255,
-      mx = Math.max(r, g, b),
-      mn = Math.min(r, g, b),
-      l = (mx + mn) / 2,
-      d = mx - mn,
-      h = 0,
-      s = 0;
-    return (
-      d &&
-        ((s = d / (1 - Math.abs(2 * l - 1))),
-        (h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4),
-        (h *= 60)),
-      [h, s, l]
-    );
-  }
-  function fromHSL(h, s, l) {
-    var a = s * Math.min(l, 1 - l),
-      f = function (n) {
-        var k = (n + h / 30) % 12;
-        return Math.round((l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255);
-      };
-    return [f(0), f(8), f(4)];
   }
   function relLum(c) {
     var f = function (v) {
@@ -4562,73 +3542,11 @@
       y = relLum(b);
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   }
-  function toOK(c) {
-    var f = function (v) {
-        return ((v /= 255), v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-      },
-      r = f(c[0]),
-      g = f(c[1]),
-      b = f(c[2]),
-      l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b),
-      m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
-      q = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b),
-      L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * q,
-      A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * q,
-      B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * q;
-    return [L, Math.sqrt(A * A + B * B), ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360];
-  }
-  function fromOK(L, C, h) {
-    for (var rgb, k = 0; ; ) {
-      var A = C * Math.cos((h * Math.PI) / 180),
-        B = C * Math.sin((h * Math.PI) / 180),
-        l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3),
-        m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3),
-        q = Math.pow(L - 0.0894841775 * A - 1.291485548 * B, 3);
-      if (
-        ((rgb = [
-          4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q,
-          -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q,
-          -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * q,
-        ]),
-        (rgb[0] >= -5e-4 &&
-          rgb[0] <= 1.0005 &&
-          rgb[1] >= -5e-4 &&
-          rgb[1] <= 1.0005 &&
-          rgb[2] >= -5e-4 &&
-          rgb[2] <= 1.0005) ||
-          C <= 0 ||
-          k++ > 80)
-      )
-        break;
-      C -= 0.002;
-    }
-    return rgb.map(function (v) {
-      return (
-        (v = clamp(v, 0, 1)),
-        Math.floor(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055) + 0.5)
-      );
-    });
-  }
-  function flatTone(hex) {
-    for (
-      var o = toOK(hexRGB(hex)),
-        L = clamp(o[0], LMIN, LMAX),
-        C = Math.min(o[1], CMAX),
-        c = fromOK(L, C, o[2]),
-        n = 0,
-        hs = toHSL(c),
-        ts = clamp(hs[1] * 0.75, 0.15, 0.6),
-        fg,
-        soft;
-      (fg = fromHSL(hs[0], ts, 0.94)),
-        (soft = [0, 1, 2].map(function (k) {
-          return fg[k] * 0.86 + c[k] * 0.14;
-        })),
-        !((contrast(c, fg) >= 4.8 && contrast(c, soft) >= 4.55) || n++ > 90);
-
-    )
-      ((L -= 0.005), (c = fromOK(L, C, o[2])));
-    return { bg: c, fg };
+  function flavourTone(hex) {
+    const bg = hexRGB(hex);
+    const ink = [28, 17, 12], cream = [255, 249, 242];
+    const light = contrast(bg, ink) > contrast(bg, cream);
+    return { bg, fg: light ? ink : cream, light };
   }
   function setNums(names, c) {
     for (var i = 0; i < 3; i++) root.style.setProperty(names[i], c[i]);
@@ -4644,18 +3562,17 @@
       wait ? (themeT = setTimeout(put, wait)) : put();
     }
   }
-  var PLAIN = { bg: [255, 255, 255], fg: [11, 11, 12], light: !0 };
   function paintPD(p, opt, cut, wait) {
-    var t = isPlain(opt) ? PLAIN : flatTone(flCol(p, opt)[0]),
+    var t = flavourTone(flCol(p, opt)[0]),
       instant = cut || !tone;
     (instant && root.classList.add("notx"),
+      root.style.setProperty("--motif", 'url("assets/motifs/' + flavourMotif(p, opt) + '.svg")'),
       setNums(["--pr", "--pg", "--pb"], t.bg),
       setNums(["--tr", "--tg", "--tb"], t.fg),
       root.classList.toggle("pd-light", !!t.light),
       instant && (root.offsetWidth, root.classList.remove("notx")),
       (tone = t),
       (fxOn = !0),
-      mtPaint(p, opt, t, instant),
       setTheme(t.bg, wait));
   }
   function unpaintPD() {
@@ -4788,12 +3705,12 @@
         (p.so ? "Sold out right now." : "Sold out in this flavour.") +
         "</p>" +
         (alt
-          ? '<button class="lnk notif" type="button" data-notify>Notify me</button><button class="btn buy" type="button" data-opt="' +
+          ? '<button class="lnk notif" type="button" data-notify>Browse products</button><button class="btn buy" type="button" data-opt="' +
             esc(alt) +
             '">Switch to ' +
             esc(alt) +
             "</button>"
-          : '<button class="btn buy" type="button" data-notify>Notify me</button>') +
+          : '<button class="btn buy" type="button" data-notify>Browse products</button>') +
         "</div>"
       );
     }
@@ -4911,7 +3828,7 @@
               '"><span class="sbar__m">Switch flavour</span><span class="sbar__d">Switch to ' +
               esc(alt) +
               "</span></button>"
-            : '<button class="btn" type="button" data-notify>Notify me</button>') +
+            : '<button class="btn" type="button" data-notify>Browse products</button>') +
           "</div>"
         : '<div class="sbar__a"><button class="btn sbar__m" type="button" data-padd>Add to bag</button><button class="btn ghost sbar__d" type="button" data-padd>Add to bag</button><button class="btn sbar__d" type="button" data-pbuy>Buy now ' +
           ico("arrow") +
@@ -5285,7 +4202,7 @@
     );
   }
   function renderPDP(p, want) {
-    pdp = { id: p.id, opt: optFromSlug(p, want) || firstOpt(p), q: 1 };
+    pdp = { id: p.id, opt: optFromSlug(p, want) || firstOpt(p) || p.fl?.[0] || "", q: 1 };
     var cat = catById[p.c[0]],
       save = p.m > p.p ? p.m - p.p : 0,
       h = "";
@@ -5299,8 +4216,7 @@
         esc(p.n) +
         '</span></nav><div class="pp">'),
       (h +=
-        '<div class="pp__g"><div class="plw">' +
-        mtHTML() +
+        '<div class="pp__g"><div class="plw"><span class="pfm" aria-hidden="true"></span>' +
         badgeHTML(p) +
         pdStage(p) +
         '</div></div><div class="pp__i">'),
@@ -5369,7 +4285,7 @@
               '><i class="fsw" aria-hidden="true"></i><span class="pn"><span class="nm">' +
               esc(f) +
               "</span>" +
-              (out ? "<em>Notify me</em>" : "") +
+              (out ? "<em>Sold out</em>" : "") +
               "</span>" +
               ico("check", "ck") +
               "</button>"
@@ -5428,7 +4344,7 @@
         p.off +
         '" target="_blank" rel="noopener">Read the reviews on the official store</a></section>';
     }
-    ((h +=
+    ((h += p.custom ? "" :
       '<p class="offl"><a class="lnk" href="https://www.bigmusclesnutrition.com/products/' +
       p.off +
       '" target="_blank" rel="noopener">View this product on the official store</a></p>'),
@@ -6015,12 +4931,12 @@
         return;
       }
       if (t.closest("[data-pbuy]")) {
-        (addToBag(pdp.id, pdp.opt, pdp.q),
-          toast("Demo only. The real build goes straight to the secure Shopify checkout."));
+        addToBag(pdp.id, pdp.opt, pdp.q);
+        if (!store.offline) openCo();
         return;
       }
       if (t.closest("[data-notify]")) {
-        toast("Demo only. The real build adds a back-in-stock alert here.");
+        go("#/shop");
         return;
       }
     }
