@@ -11,9 +11,7 @@ async function checkFlavours(page) {
     await page.locator(".pp h1").filter({ hasText: p.n }).waitFor();
     for (const flavour of p.fl || [""]) {
       if (flavour) await page.locator('.pill[data-opt="' + flavour + '"]').click();
-      const state = await page.evaluate(async () => {
-        const active = document.querySelector(".pfx img.on");
-        await active?.decode();
+      const state = await page.evaluate(() => {
         const pill = document.querySelector('.pill[aria-checked="true"]');
         const style = getComputedStyle(document.documentElement);
         const values = prefix => ["r", "g", "b"].map(k => +style.getPropertyValue("--" + prefix + k));
@@ -22,20 +20,21 @@ async function checkFlavours(page) {
           .reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
         const [a, b] = [luminance(values("p")), luminance(values("t"))].sort((a, b) => b - a);
         return {
-          texture: active?.dataset.texture, selected: pill?.dataset.opt || "",
+          backgroundImages: document.querySelectorAll(".pfx img").length,
+          selected: pill?.dataset.opt || "",
           contrast: (a + 0.05) / (b + 0.05), overflow: document.documentElement.scrollWidth > innerWidth,
           rgb: values("p").join(","), swatch: pill?.style.getPropertyValue("--a"),
         };
       });
       assert.equal(state.selected, flavour);
-      assert.ok(state.texture, p.id + " " + flavour);
+      assert.equal(state.backgroundImages, 0);
       assert.ok(state.contrast >= 4.5, JSON.stringify(state));
       assert.equal(state.overflow, false);
       if (flavour) {
         assert.equal(state.swatch, state.rgb);
         const key = flavour.replace("&", "and");
-        if (seen.has(key)) assert.equal(seen.get(key), state.texture);
-        seen.set(key, state.texture);
+        if (seen.has(key)) assert.equal(seen.get(key), state.rgb);
+        seen.set(key, state.rgb);
       }
       checked++;
     }
@@ -59,13 +58,13 @@ async function checkFlavours(page) {
     await page.click("#searchOpen");
     await page.fill("#srchQ", "premium gold");
     await page.click('#srchRes a[href="#/p/premium-gold-whey"]');
-    await page.locator('.pfx img.on[data-texture="belgian"]').waitFor();
+    await page.locator('.pill[data-opt="Belgian Chocolate"][aria-checked="true"]').waitFor();
     await page.waitForTimeout(900);
     await page.click('.pill[data-opt="Double Rich Chocolate"]');
     await page.waitForSelector("html.vt-wipe", { state: "attached" });
     for (const f of ["Vanilla Creme", "Cookie & Cream", "Cafe Latte"])
       await page.locator('.pill[data-opt="' + f + '"]').evaluate(el => el.click());
-    await page.waitForSelector('.pfx img.on[data-texture="latte"]');
+    await page.locator('.pill[data-opt="Cafe Latte"][aria-checked="true"]').waitFor();
     await page.waitForSelector("html.vt-wipe", { state: "detached" });
     await page.click("#buyrow [data-padd]");
     await page.getByText(/Cafe Latte/).and(page.locator("#bagItems .s")).first().waitFor();

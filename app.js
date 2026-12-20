@@ -173,34 +173,34 @@
   P.forEach(function (p, i) {
     ((byId[p.id] = p), (p.i = i), (p.pc = p.m > p.p ? Math.round(((p.m - p.p) / p.m) * 100) : 0));
   });
-  // Surface, second swatch colour and macro photograph, keyed by flKey().
+  // Background and swatch colours, keyed by flKey().
   const flavours = {
-    "belgian chocolate": ["#713a23", "#c98251", "belgian"],
-    "double rich chocolate": ["#2c130d", "#743822", "double-rich"],
-    "rich chocolate": ["#4e2517", "#ae6136", "rich-cocoa"],
-    chocolate: ["#5f3020", "#bd7850", "chocolate"],
-    "chocolate hazelnut": ["#713718", "#e2ad6b", "hazelnut"],
-    "chocolate brownie": ["#381a12", "#8a492d", "brownie"],
-    "chocolate peanut butter": ["#683319", "#eaa351", "peanut-butter"],
-    "cafe latte": ["#e5ba8d", "#754126", "latte"],
-    "arabica coffee": ["#482312", "#c57a39", "arabica"],
-    "vanilla cream": ["#ffedc5", "#cba16a", "vanilla"],
-    "strawberry milkshake": ["#ffb7c5", "#db3654", "strawberry-shake"],
-    strawberry: ["#ac1424", "#ff6872", "strawberry"],
-    "albion strawberry": ["#99132a", "#fc5c52", "albion"],
-    "strawberry kiwi": ["#ff998d", "#91b62f", "strawberry-kiwi"],
-    "smooth banana cream": ["#ffe38b", "#e4ac33", "banana"],
-    "cookie and cream": ["#efe4d3", "#291a16", "cookies"],
-    "rocky road": ["#49271e", "#ffe9d2", "rocky-road"],
-    "mango magic": ["#ffb51b", "#f47d09", "mango"],
-    "malai kulfi": ["#fce4a3", "#899541", "kulfi"],
-    "sex on the beach": ["#ff9368", "#c71439", "peach-cranberry"],
-    "watermelon lime": ["#b11432", "#a4d84f", "watermelon-lime"],
-    "arctic blast": ["#9de7f6", "#128ba7", "ice"],
-    "tigers blood": ["#870b1b", "#fff1dc", "tiger"],
-    unflavoured: ["#f6f3ec", "#d1cbc1", "powder"],
-    cola: ["#46210f", "#cc762b", "cola"],
-    "mango orange": ["#ffa72c", "#ff7313", "mango-orange"],
+    "belgian chocolate": ["#713a23", "#c98251"],
+    "double rich chocolate": ["#2c130d", "#743822"],
+    "rich chocolate": ["#4e2517", "#ae6136"],
+    chocolate: ["#5f3020", "#bd7850"],
+    "chocolate hazelnut": ["#713718", "#e2ad6b"],
+    "chocolate brownie": ["#381a12", "#8a492d"],
+    "chocolate peanut butter": ["#683319", "#eaa351"],
+    "cafe latte": ["#e5ba8d", "#754126"],
+    "arabica coffee": ["#482312", "#c57a39"],
+    "vanilla cream": ["#ffedc5", "#cba16a"],
+    "strawberry milkshake": ["#ffb7c5", "#db3654"],
+    strawberry: ["#ac1424", "#ff6872"],
+    "albion strawberry": ["#99132a", "#fc5c52"],
+    "strawberry kiwi": ["#ff998d", "#91b62f"],
+    "smooth banana cream": ["#ffe38b", "#e4ac33"],
+    "cookie and cream": ["#efe4d3", "#291a16"],
+    "rocky road": ["#49271e", "#ffe9d2"],
+    "mango magic": ["#ffb51b", "#f47d09"],
+    "malai kulfi": ["#fce4a3", "#899541"],
+    "sex on the beach": ["#ff9368", "#c71439"],
+    "watermelon lime": ["#b11432", "#a4d84f"],
+    "arctic blast": ["#9de7f6", "#128ba7"],
+    "tigers blood": ["#870b1b", "#fff1dc"],
+    unflavoured: ["#f6f3ec", "#d1cbc1"],
+    cola: ["#46210f", "#cc762b"],
+    "mango orange": ["#ffa72c", "#ff7313"],
   };
   const fixedFlavours = {
     creatine: "unflavoured",
@@ -2912,18 +2912,6 @@
     D.addEventListener("bm:home", function () {
       homeRing && (homeRing.measure(), homeRing.place());
     }));
-  // Load only the current product's textures so the wipe captures both images.
-  function flavourBackdrop(p) {
-    const photos = new Set((p.fl || [""]).map(f => flCol(p, f)[2]));
-    const active = flCol(p, pdp.opt)[2];
-    let html = '<div class="pfx" aria-hidden="true">';
-    for (const photo of photos) {
-      if (!photo) continue;
-      html += '<img alt="" src="assets/flavours/' + photo + '.webp" data-texture="' + photo +
-        '" fetchpriority="' + (photo === active ? 'high' : 'low') + '">';
-    }
-    return html + '</div>';
-  }
   function esc(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -3566,8 +3554,7 @@
     }
   }
   function paintPD(p, opt, cut, wait) {
-    var [surface, , texture] = flCol(p, opt),
-      t = flavourTone(surface),
+    var t = flavourTone(flCol(p, opt)[0]),
       instant = cut || !tone;
     (instant && root.classList.add("notx"),
       setNums(["--pr", "--pg", "--pb"], t.bg),
@@ -3576,7 +3563,6 @@
       instant && (root.offsetWidth, root.classList.remove("notx")),
       (tone = t),
       (fxOn = !0),
-      $$(".pfx img", pdpEl).forEach(img => img.classList.toggle("on", img.dataset.texture === texture)),
       setTheme(t.bg, wait));
   }
   function unpaintPD() {
@@ -4221,7 +4207,6 @@
         '</span></nav><div class="pp">'),
       (h +=
         '<div class="pp__g"><div class="plw">' +
-        flavourBackdrop(p) +
         badgeHTML(p) +
         pdStage(p) +
         '</div></div><div class="pp__i">'),

@@ -5337,36 +5337,6 @@ body[data-view="pdp"] .dock {
     transparent
   );
 }
-.pfx {
-  position: absolute;
-  pointer-events: none;
-  overflow: hidden;
-  inset: -5% calc(-1 * var(--g)) -2%;
-  mask-image: linear-gradient(transparent, black 22%, black 74%, transparent);
-}
-.pfx img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity var(--pd) var(--pe);
-}
-.pfx img.on {
-  opacity: 0.84;
-}
-@media (min-width: 900px) {
-  .pfx {
-    inset: -5% -9% -2% calc(-1 * var(--g));
-    mask-image: linear-gradient(transparent, black 25%, black 71%, transparent),
-      linear-gradient(to right, transparent, black 16%, black 75%, transparent);
-    mask-composite: intersect;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pfx img { transition: none; }
-}
 .mega__f {
   grid-template-columns: 44% 1fr;
 }
