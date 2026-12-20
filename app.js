@@ -1,5 +1,6 @@
-(function () {
+(async function () {
   "use strict";
+  const store = await loadStore();
   var D = document,
     W = window,
     root = D.documentElement;
@@ -125,7 +126,7 @@
         id: "fizzy",
         n: "Fizzy & Clear",
         t: ["Fizzy &", "Clear."],
-        l: "Light, juice-style protein. Both are sold out right now.",
+        l: "Light, juice-style protein.",
         img: ["fizzy-whey", "frotein"],
         lead: "fizzy-whey",
       },
@@ -167,474 +168,8 @@
   // Catalogue fields include n (name), p (price in INR), m (MRP), fl (flavours),
   // flx (sold-out flavours), so (sold out), and img (filename without .webp).
   var NOTE = "Full nutrition information, ingredients and batch details are on the back of the real pack.",
-    P = [
-      {
-        id: "premium-gold-whey",
-        off: "premium-gold-whey-protein-1",
-        n: "Premium Gold Whey",
-        t: "Premium Gold Whey Protein | 25g Protein | Informed Choice",
-        c: ["whey"],
-        p: 1699,
-        m: 2699,
-        r: 5,
-        avg: 4.75,
-        rv: 1858,
-        img: "premium-gold-whey",
-        d: "25 g protein · 11 g EAAs · 0 g added sugar",
-        pack: "1 kg",
-        mark: "Informed Choice",
-        lead: "A 1 kg tub of whey protein powder. Ultra filtered and fast absorbing, made with clean ingredients. The pack carries the Informed Choice mark: regularly tested for banned substances.",
-        rows: [
-          ["Protein", "25 g"],
-          ["EAAs", "11 g"],
-          ["Added sugar", "0 g"],
-        ],
-        cl: ["Ultra filtered. Fast absorbing.", "Made with clean ingredients."],
-        fl: [
-          "Belgian Chocolate",
-          "Double Rich Chocolate",
-          "Cafe Latte",
-          "Vanilla Creme",
-          "Strawberry Milkshake",
-          "Smooth Banana Cream",
-          "Cookie & Cream",
-          "Rocky Road",
-          "Mango Magic",
-          "Malai Kulfi",
-        ],
-        flx: ["Smooth Banana Cream", "Rocky Road"],
-        emi: "Pay ₹1 now, then ₹566 a month for 3 months. 0% EMI on UPI.",
-        lab: 7,
-        dist: [1541, 200, 88, 19, 10],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "karnage",
-        off: "karnage",
-        n: "Karnage",
-        t: "Karnage",
-        c: ["pre"],
-        p: 1199,
-        m: 1999,
-        r: 5,
-        rv: 1010,
-        img: "karnage",
-        d: "King of pre-workouts",
-        lead: "The pre-workout the pack calls the king of pre-workouts. Pick a flavour below. The full label is on the official store.",
-        cl: ["King of pre-workouts"],
-        fl: ["Sex on the Beach", "Watermelon Lime", "Arctic Blast"],
-        pair: ["premium-gold-whey", "creatine", "freak"],
-      },
-      {
-        id: "nitra-isolate",
-        off: "nitra-isolate-whey-protein",
-        n: "Nitra Isolate",
-        t: "Nitra Isolate Whey Protein | 32g Isolate Protein",
-        c: ["whey"],
-        p: 1899,
-        m: 2999,
-        r: 5,
-        rv: 394,
-        img: "nitra-isolate",
-        d: "32 g protein · 10 g EAAs",
-        pack: "1 kg",
-        lead: "100% whey protein isolate. Ultra filtered, pure and fast absorbing, made with clean ingredients.",
-        rows: [
-          ["Protein", "32 g"],
-          ["EAAs", "10 g"],
-          ["Added sugar", "0 g"],
-        ],
-        cl: [
-          "100% whey protein isolate",
-          "Ultra filtered. Pure and fast absorbing.",
-          "Made with clean ingredients.",
-        ],
-        fl: [
-          "Rich Chocolate",
-          "Chocolate Hazelnut",
-          "Strawberry",
-          "Malai Kulfi",
-          "Cafe Latte",
-          "Chocolate Brownie",
-        ],
-        pair: ["creatine", "freak", "karnage-black"],
-      },
-      {
-        id: "gold-whey-isolate",
-        off: "gold-whey-isolate",
-        n: "Gold Whey Isolate",
-        t: "Gold Whey Isolate | 33g Isolate Protein",
-        c: ["whey"],
-        p: 2099,
-        m: 3549,
-        r: 4.5,
-        rv: 98,
-        img: "gold-whey-isolate",
-        d: "33 g protein · 11 g EAAs",
-        pack: "1 kg",
-        lead: "Isolate protein powder. Ultra filtered and fast absorbing, made with clean ingredients.",
-        rows: [
-          ["Protein", "33 g"],
-          ["EAAs", "11 g"],
-          ["BCAA", "5 g"],
-        ],
-        cl: ["Ultra filtered. Fast absorbing.", "Made with clean ingredients."],
-        fl: ["Rich Chocolate", "Arabica Coffee", "Albion Strawberry", "Belgian Chocolate"],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "creatine",
-        off: "creatine-1",
-        n: "Creatine",
-        t: "Creatine | 100% Premium Creatine Monohydrate",
-        c: ["creatine"],
-        p: 199,
-        m: 325,
-        r: 5,
-        rv: 670,
-        img: "creatine",
-        d: "3 g per serving · 33 servings",
-        pack: "102 g",
-        lead: "100% premium creatine monohydrate. Micronized for superior mixability. Unflavoured.",
-        rows: [
-          ["Creatine", "3 g"],
-          ["Servings", "33"],
-        ],
-        cl: ["Micronized", "Superior mixability", "Unflavoured"],
-        emi: "Pay ₹99 now, then pay the rest in 2 EMIs.",
-        pair: ["premium-gold-whey", "nitra-isolate", "karnage"],
-      },
-      {
-        id: "karnage-black",
-        off: "karnage-black",
-        n: "Karnage Black",
-        t: "Karnage Black",
-        c: ["pre"],
-        p: 1499,
-        m: 2299,
-        r: 5,
-        rv: 520,
-        img: "karnage-black",
-        d: "The end of pre-workouts",
-        lead: "Karnage in black. The pack calls it the end of pre-workouts. Pick a flavour below. The full label is on the official store.",
-        cl: ["The end of pre-workouts"],
-        fl: ["Tiger's Blood", "Arctic Blast", "Sex on the Beach"],
-        pair: ["premium-gold-whey", "creatine", "freak"],
-      },
-      {
-        id: "nitric-whey",
-        off: "nitric-whey-protein",
-        n: "Nitric Whey",
-        t: "Nitric Whey Protein",
-        c: ["whey"],
-        p: 2999,
-        m: 4199,
-        r: 5,
-        rv: 552,
-        img: "nitric-whey",
-        d: "27 g protein · 12 g EAAs",
-        lead: "Whey protein isolate as the primary source. Rich chocolate.",
-        rows: [
-          ["Protein", "27 g"],
-          ["EAAs", "12 g"],
-          ["Glutamine", "4.4 g"],
-        ],
-        cl: ["Whey protein isolate as the primary source", "Rich chocolate"],
-        fl: ["Rich Chocolate", "Cafe Latte"],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "clean-performance",
-        off: "clean-protein-performance-whey",
-        n: "Clean Performance Whey",
-        t: "Clean Protein | Performance Whey",
-        c: ["benchmark", "whey"],
-        p: 3499,
-        m: 3599,
-        r: 4.5,
-        rv: 34,
-        img: "clean-performance",
-        d: "25 g protein · 8 natural ingredients",
-        pack: "1 kg",
-        mark: "Benchmark Series",
-        lead: "Benchmark Series. 25 g of protein from 8 natural ingredients only, in rich chocolate. For muscle support and recovery.",
-        rows: [
-          ["Protein", "25 g"],
-          ["Natural ingredients", "8"],
-          ["Servings", "27"],
-        ],
-        cl: ["Rich chocolate", "For muscle support and recovery"],
-        fl: ["Rich Chocolate", "Malai Kulfi"],
-        pair: ["creatine", "karnage-black", "freak"],
-      },
-      {
-        id: "freak",
-        off: "freak",
-        n: "Freak",
-        t: "Freak | High Stim Pre-Workout",
-        c: ["pre"],
-        p: 475,
-        m: 649,
-        r: 5,
-        rv: 195,
-        img: "freak",
-        d: "High-stim pre-workout · 16 servings",
-        lead: "A high-stim pre-workout. Murder your workout. 16 servings.",
-        rows: [["Servings", "16"]],
-        cl: ["High-stim pre-workout"],
-        fl: ["Sex on the Beach", "Tiger's Blood", "Strawberry Kiwi"],
-        emi: "Pay ₹1 now, then pay the rest in 2 EMIs.",
-        pair: ["premium-gold-whey", "nitra-isolate", "gold-whey-isolate"],
-      },
-      {
-        id: "real-mass-gainer",
-        off: "real-mass-gainer",
-        n: "Real Mass Gainer",
-        t: "Real Mass Gainer",
-        c: ["gainers"],
-        p: 729,
-        m: 1199,
-        r: 5,
-        rv: 251,
-        img: "real-mass-gainer",
-        d: "High-protein mass gainer",
-        lead: "A high-protein muscle mass gainer.",
-        cl: ["High-protein muscle mass gainer"],
-        fl: [
-          "Chocolate",
-          "Double Rich Chocolate",
-          "Chocolate Peanut Butter",
-          "Cookie and Cream",
-          "Malai Kulfi",
-        ],
-        flx: ["Double Rich Chocolate", "Chocolate Peanut Butter", "Cookie and Cream", "Malai Kulfi"],
-        pair: ["creatine", "mamoth-gainer"],
-      },
-      {
-        id: "mamoth-gainer",
-        off: "mamoth-gainer",
-        n: "Mamoth Gainer",
-        t: "Mamoth Gainer",
-        c: ["gainers"],
-        p: 899,
-        m: 1549,
-        r: 5,
-        rv: 331,
-        img: "mamoth-gainer",
-        d: "Mass gainer",
-        lead: "A mass gainer for adding size. Full label on the official store.",
-        cl: ["Mass gainer"],
-        fl: ["Belgian Chocolate", "Cookie & Cream", "Cafe Latte"],
-        pair: ["creatine", "real-mass-gainer"],
-      },
-      {
-        id: "impact-whey",
-        off: "impact-whey-clean-recovery-better-absorption-everyday-performance-copy",
-        n: "Impact Whey",
-        t: "Impact Whey | Clean Recovery | Better Absorption | Everyday Performance",
-        c: ["whey"],
-        p: 1149,
-        m: 1799,
-        r: 5,
-        img: "impact-whey",
-        d: "Recovery · Performance · Endurance",
-        lead: "Whey protein concentrate with whey protein isolate and ProHydrolase enzyme. Blind tested and third-party certified.",
-        cl: [
-          "Whey protein concentrate + isolate",
-          "ProHydrolase enzyme",
-          "Blind tested and third-party certified",
-        ],
-        fl: ["Belgian Chocolate", "Malai Kulfi", "Cookie & Cream"],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "purely-whey",
-        off: "purely-whey",
-        n: "Purely Whey",
-        t: "Purely Whey",
-        c: ["whey"],
-        p: 999,
-        m: 1599,
-        r: 5,
-        rv: 88,
-        img: "purely-whey",
-        d: "All killer, no filler",
-        lead: "All killer, no filler. Full label on the official store.",
-        cl: ["All killer, no filler"],
-        fl: ["Unflavoured", "Cookie & Cream", "Double Rich Chocolate"],
-        flx: ["Unflavoured", "Cookie & Cream"],
-        pair: ["creatine", "freak", "karnage"],
-      },
-      {
-        id: "benchmark-creatine",
-        off: "benchmark-creatine",
-        n: "Benchmark Creatine",
-        t: "Benchmark Creatine Monohydrate",
-        c: ["creatine", "benchmark"],
-        p: 325,
-        m: 649,
-        r: 5,
-        img: "benchmark-creatine",
-        d: "Micronized · 33 servings",
-        mark: "Benchmark Series",
-        lead: "Micronized creatine monohydrate, unflavoured. 3 g per serving, 33 servings.",
-        rows: [
-          ["Creatine", "3 g"],
-          ["Servings", "33"],
-        ],
-        cl: ["Micronized", "Unflavoured"],
-        note: "The photograph is an AI render of the pack, so label text in it is not the real label.",
-        pair: ["premium-gold-whey", "nitra-isolate", "karnage-black"],
-      },
-      {
-        id: "nitra-edge",
-        off: "clean-nitra-edge",
-        n: "Nitra Edge",
-        t: "Nitra Edge | Clean Protein",
-        c: ["benchmark", "whey"],
-        p: 3799,
-        m: 3849,
-        r: 4.5,
-        rv: 15,
-        img: "nitra-edge",
-        d: "32 g protein · 3 g creatine",
-        pack: "1 kg",
-        mark: "Benchmark Series",
-        lead: "Benchmark Series. 32 g of protein and 3 g of creatine, with a bromelain enzyme.",
-        rows: [
-          ["Protein", "32 g"],
-          ["Creatine", "3 g"],
-        ],
-        cl: ["Personal best", "With bromelain enzyme"],
-        fl: ["Rich Chocolate", "Malai Kulfi"],
-        pair: ["creatine", "karnage-black", "freak"],
-      },
-      {
-        id: "clean-isolate",
-        off: "clean-protein-100-isolate",
-        n: "Clean Isolate 100%",
-        t: "Clean Protein | 100% Isolate",
-        c: ["benchmark", "whey"],
-        p: 5999,
-        m: 6149,
-        r: 4.5,
-        rv: 20,
-        img: "clean-isolate",
-        d: "29 g protein · 6 natural ingredients",
-        pack: "1 kg",
-        mark: "Benchmark Series",
-        lead: "Benchmark Series. Ultra pure, fast absorbing isolate: 29 g of protein from 6 natural ingredients, in rich chocolate.",
-        rows: [
-          ["Protein", "29 g"],
-          ["Natural ingredients", "6"],
-        ],
-        cl: ["Ultra pure, fast absorbing protein", "Rich chocolate"],
-        pair: ["creatine", "karnage-black", "freak"],
-      },
-      {
-        id: "clean-whey",
-        off: "clean-protein-100-whey",
-        n: "Clean Whey 100%",
-        t: "Clean Protein | 100% Whey",
-        c: ["benchmark", "whey"],
-        p: 4499,
-        m: 4749,
-        r: 4.5,
-        rv: 19,
-        img: "clean-whey",
-        d: "27 g protein · 7 natural ingredients",
-        pack: "1 kg",
-        mark: "Benchmark Series",
-        lead: "Benchmark Series. 27 g of protein from 7 natural ingredients, in rich chocolate.",
-        rows: [
-          ["Protein", "27 g"],
-          ["Natural ingredients", "7"],
-        ],
-        cl: ["Rich chocolate"],
-        fl: ["Rich Chocolate", "Malai Kulfi"],
-        pair: ["creatine", "karnage-black", "freak"],
-      },
-      {
-        id: "gold-whey-isolate-freak",
-        off: "gold-whey-isolate-freak",
-        n: "Gold Whey Isolate + Freak",
-        t: "Gold Whey Isolate + Freak",
-        c: ["stacks"],
-        p: 2349,
-        m: 4198,
-        r: 5,
-        img: ["gold-whey-isolate", "freak"],
-        d: "Isolate with a high-stim pre-workout",
-        lead: "Two products in one order: Gold Whey Isolate and Freak.",
-        stack: ["gold-whey-isolate", "freak"],
-        pair: ["creatine", "karnage"],
-      },
-      {
-        id: "premium-gold-whey-freak",
-        off: "premium-gold-whey-belgian-chocolate-creatine-unflavoured-copy",
-        n: "Premium Gold Whey + Freak",
-        t: "Premium Gold Whey + Freak",
-        c: ["stacks"],
-        p: 1999,
-        m: 3348,
-        r: 5,
-        img: ["premium-gold-whey", "freak"],
-        d: "Whey with a high-stim pre-workout",
-        lead: "Two products in one order: Premium Gold Whey and Freak.",
-        stack: ["premium-gold-whey", "freak"],
-        pair: ["creatine", "karnage"],
-      },
-      {
-        id: "nitra-isolate-freak",
-        off: "nitra-isolate-freak",
-        n: "Nitra Isolate + Freak",
-        t: "Nitra Isolate + Freak",
-        c: ["stacks"],
-        p: 2149,
-        m: 3648,
-        r: 5,
-        img: ["nitra-isolate", "freak"],
-        d: "Isolate with a high-stim pre-workout",
-        lead: "Two products in one order: Nitra Isolate and Freak.",
-        stack: ["nitra-isolate", "freak"],
-        pair: ["creatine", "karnage"],
-      },
-      {
-        id: "fizzy-whey",
-        off: "fizzy-whey",
-        n: "Fizzy Whey",
-        t: "Fizzy Whey | Cola",
-        c: ["fizzy"],
-        p: 1899,
-        m: 2349,
-        r: 5,
-        rv: 8,
-        so: 1,
-        img: "fizzy-whey",
-        d: "Sparkling protein · Cola",
-        lead: "A light, crisp and sparkling protein and electrolyte drink. Cola, 80% clean isolate.",
-        cl: ["Light, crisp and sparkling", "Protein and electrolyte drink", "Cola"],
-        pair: ["premium-gold-whey", "nitra-isolate"],
-      },
-      {
-        id: "frotein",
-        off: "proteins-frotien",
-        n: "Frotein",
-        t: "Frotein | Mango Orange",
-        c: ["fizzy"],
-        p: 1399,
-        m: 0,
-        r: 5,
-        rv: 63,
-        so: 1,
-        img: "frotein",
-        d: "Juicy whey · Mango orange",
-        lead: "Refreshingly delicious juicy whey. Mango orange flavour.",
-        cl: ["Refreshingly delicious juicy whey", "Mango orange"],
-        pair: ["premium-gold-whey", "nitra-isolate"],
-      },
-    ],
-    byId = {};
+    P = store.products,
+    byId = Object.create(null);
   P.forEach(function (p, i) {
     ((byId[p.id] = p), (p.i = i), (p.pc = p.m > p.p ? Math.round(((p.m - p.p) / p.m) * 100) : 0));
   });
@@ -1135,8 +670,9 @@
       sv.forEach(function (l) {
         l &&
           byId[l.id] &&
-          !byId[l.id].so &&
-          l.q > 0 &&
+          !isOut(byId[l.id], l.o) &&
+          (byId[l.id].fl || [""]).includes(l.o || "") &&
+          Number.isInteger(l.q) && l.q > 0 &&
           bag.push({ k: l.id + "|" + (l.o || ""), id: l.id, o: l.o || "", q: Math.min(l.q | 0, 20) });
       });
   } catch {}
@@ -1192,7 +728,7 @@
       pop && (elBagN.classList.remove("pop"), elBagN.offsetWidth, elBagN.classList.add("pop")),
       ($("#bagC").textContent = n ? "(" + n + ")" : ""),
       ($("#bagT2").textContent = inr(bagTotal())),
-      ($("#checkout").disabled = !n),
+      ($("#checkout").disabled = !n || store.offline),
       elBag.classList.toggle("is-empty", !n),
       !bag.length)
     ) {
@@ -1274,7 +810,8 @@
   function addToBag(id, o, q) {
     var p = byId[id];
     if (!(!p || p.so)) {
-      ((o = o || ""), (q = q || 1));
+      ((o = o || firstOpt(p)), (q = q || 1));
+      if (isOut(p, o)) return;
       var k = id + "|" + o,
         l = bag.filter(function (x) {
           return x.k === k;
@@ -1317,12 +854,6 @@
         closeCo(!0);
         return;
       }
-      if (t.closest("[data-co-go]")) {
-        ((coStep = 1), (coBody.innerHTML = coHTML()));
-        var hd = $("#coT", coBody);
-        hd && hd.focus();
-        return;
-      }
       if (t.closest("[data-co-shop]")) {
         var same = location.hash === "#/shop";
         (closeBag(!same), same || (location.hash = "#/shop"));
@@ -1338,49 +869,12 @@
       closeAll();
     }));
 
-  // Checkout preview. No order or payment is submitted.
-  var elCo = $("#bagCo"),
-    coBody = $("#coBody"),
-    coStep = 0;
-  function coHTML() {
-    if (coStep === 1)
-      return (
-        '<div class="co__done"><span class="co__ok">' +
-        ico("check") +
-        '</span><h2 id="coT" tabindex="-1">Demo complete</h2><p>No order was placed and nothing was charged. In the live build, the secure Shopify checkout takes over from here.</p><div class="co__acts"><button class="btn" type="button" data-co-shop>Keep shopping</button><a class="link" href="https://www.bigmusclesnutrition.com/" target="_blank" rel="noopener"><span>Open the official store</span></a></div></div>'
-      );
-    var n = bagCount(),
-      lines = bag
-        .map(function (l) {
-          var q = byId[l.id];
-          return (
-            '<li><span class="th">' +
-            plate(q, !1, !1) +
-            '</span><span class="tx"><b>' +
-            esc(q.n) +
-            '</b><span class="s">' +
-            esc(l.o || q.d) +
-            " · Qty " +
-            l.q +
-            '</span></span><span class="p">' +
-            inr(q.p * l.q) +
-            "</span></li>"
-          );
-        })
-        .join("");
-    return (
-      '<h2 class="co__t" id="coT" tabindex="-1">Checkout <small>preview</small></h2><div class="co__scroll"><ul class="co__list" aria-label="Your order">' +
-      lines +
-      '</ul><dl class="co__tot"><div><dt>Subtotal · ' +
-      n +
-      (n === 1 ? " item" : " items") +
-      "</dt><dd>" +
-      inr(bagTotal()) +
-      '</dd></div><div><dt>Taxes</dt><dd>Included</dd></div><div><dt>Shipping</dt><dd>Calculated at checkout</dd></div></dl><div class="co__demo">' +
-      ico("lock") +
-      '<div><b>Demo checkout</b><p>This is a design concept. No payment is taken and no details are asked for here. The live build opens the secure Shopify checkout at this step.</p></div></div></div><div class="co__acts"><button class="btn" type="button" data-co-go>Continue (demo)</button></div>'
-    );
-  }
+  var elCo = $("#bagCo");
+  const checkout = createCheckout({
+    store, byId, esc, inr, plate, getBag: () => bag,
+    clearBag: () => { bag = []; saveBag(); renderBag(); },
+    show: () => { openBag(); setCo(true); }
+  });
   function setCo(on) {
     (elBag.classList.toggle("co-on", on),
       elCo.setAttribute("aria-hidden", on ? "false" : "true"),
@@ -1390,18 +884,16 @@
   }
   function openCo() {
     bag.length &&
-      ((coStep = 0),
-      (coBody.innerHTML = coHTML()),
+      (checkout.open(),
       setCo(!0),
       setTimeout(function () {
-        var b = $("[data-co-go]", elCo);
+        var b = $("#coT", elCo);
         b && b.focus();
       }, 60));
   }
   function closeCo(focusBack) {
     elBag.classList.contains("co-on") &&
       (setCo(!1),
-      (coStep = 0),
       focusBack &&
         setTimeout(function () {
           var c = $("#checkout");
@@ -1424,7 +916,7 @@
               ? sr
               : null;
         if (layer) {
-          var f = $$("button,a[href],input", layer).filter(function (el) {
+          var f = $$("button,a[href],input,select", layer).filter(function (el) {
             return !el.disabled && el.offsetParent !== null;
           });
           if (f.length) {
@@ -4788,12 +4280,12 @@
         (p.so ? "Sold out right now." : "Sold out in this flavour.") +
         "</p>" +
         (alt
-          ? '<button class="lnk notif" type="button" data-notify>Notify me</button><button class="btn buy" type="button" data-opt="' +
+          ? '<button class="lnk notif" type="button" data-notify>Browse products</button><button class="btn buy" type="button" data-opt="' +
             esc(alt) +
             '">Switch to ' +
             esc(alt) +
             "</button>"
-          : '<button class="btn buy" type="button" data-notify>Notify me</button>') +
+          : '<button class="btn buy" type="button" data-notify>Browse products</button>') +
         "</div>"
       );
     }
@@ -4911,7 +4403,7 @@
               '"><span class="sbar__m">Switch flavour</span><span class="sbar__d">Switch to ' +
               esc(alt) +
               "</span></button>"
-            : '<button class="btn" type="button" data-notify>Notify me</button>') +
+            : '<button class="btn" type="button" data-notify>Browse products</button>') +
           "</div>"
         : '<div class="sbar__a"><button class="btn sbar__m" type="button" data-padd>Add to bag</button><button class="btn ghost sbar__d" type="button" data-padd>Add to bag</button><button class="btn sbar__d" type="button" data-pbuy>Buy now ' +
           ico("arrow") +
@@ -5369,7 +4861,7 @@
               '><i class="fsw" aria-hidden="true"></i><span class="pn"><span class="nm">' +
               esc(f) +
               "</span>" +
-              (out ? "<em>Notify me</em>" : "") +
+              (out ? "<em>Sold out</em>" : "") +
               "</span>" +
               ico("check", "ck") +
               "</button>"
@@ -5428,7 +4920,7 @@
         p.off +
         '" target="_blank" rel="noopener">Read the reviews on the official store</a></section>';
     }
-    ((h +=
+    ((h += p.custom ? "" :
       '<p class="offl"><a class="lnk" href="https://www.bigmusclesnutrition.com/products/' +
       p.off +
       '" target="_blank" rel="noopener">View this product on the official store</a></p>'),
@@ -6015,12 +5507,12 @@
         return;
       }
       if (t.closest("[data-pbuy]")) {
-        (addToBag(pdp.id, pdp.opt, pdp.q),
-          toast("Demo only. The real build goes straight to the secure Shopify checkout."));
+        addToBag(pdp.id, pdp.opt, pdp.q);
+        if (!store.offline) openCo();
         return;
       }
       if (t.closest("[data-notify]")) {
-        toast("Demo only. The real build adds a back-in-stock alert here.");
+        go("#/shop");
         return;
       }
     }

@@ -8111,3 +8111,47 @@ html.sc-on .dock ul {
     min-height: 44px;
   }
 }
+
+/* Checkout and saved receipts share the existing bag drawer. */
+.co-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font: 500 15px/1.5 var(--f-body);
+  padding-block: 16px;
+  overflow-wrap: anywhere;
+}
+.co-fields > * { flex-shrink: 0; }
+.co-fields strong { font-weight: 700; }
+.co-fields input:not([type=radio]) {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 12px;
+}
+.co-radio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.co-radio:has(:checked) { border-color: var(--fg); }
+.co-radio input { appearance: auto; accent-color: var(--fg); width: 18px; height: 18px; }
+.co-error:not(:empty) { padding: 6px 0; font: 600 14px/1.4 var(--f-body); }
+.co-error:empty { display: none; }
+.fc button[data-orders] { color: inherit; font: inherit; text-decoration: underline; }
+@media (max-height: 540px) {
+  .co__t { font-size: 26px; padding-block: 4px; }
+  .co__acts { padding-block: 6px; }
+  .bag .co header { padding-block: 2px; }
+}

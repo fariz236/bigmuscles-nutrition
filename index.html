@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BigMuscles Nutrition</title>
+  <link rel="icon" href="assets/cut/creatine.webp">
   <meta name="description" content="Browse BigMuscles Nutrition protein, creatine, pre-workout and more. Compare flavours, sizes and prices across the range.">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -266,6 +267,7 @@
       <nav class="fc fc-trust" aria-label="Trust"><h3>Trust</h3><ul><li><a href="#standard">The standard</a></li><li><a href="#authenticate">Authenticate</a></li><li><a href="https://www.bigmusclesnutrition.com/pages/lab-reports" target="_blank" rel="noopener">Lab reports</a></li></ul></nav>
       <nav class="fc fc-read" aria-label="Read"><h3>Read</h3><ul><li><a href="#showcase">By category</a></li><li><a href="#women">Women’s fitness</a></li><li><a href="#promise">Our promise</a></li></ul></nav>
       <nav class="fc fc-help" aria-label="Help with an order"><h3>Help with an order</h3><ul>
+        <li><button type="button" data-orders>My orders</button></li>
         <li><a href="tel:+918882200500">Call +91 8882 200 500</a></li>
         <li><a href="https://wa.me/919289914511" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="mailto:support@bigmusclesnutrition.com">Email support</a></li>
@@ -297,7 +299,7 @@
   <div class="items" id="bagItems"></div>
   <footer role="none">
     <div class="tot"><span>Subtotal</span><b id="bagT2">₹0</b></div>
-    <small class="small">Taxes are included. Shipping is calculated at checkout.</small>
+    <small class="small" id="bagTerms">Taxes are included. Shipping is calculated at checkout.</small>
     <button class="btn" type="button" id="checkout">Check out</button>
     <button class="link bag__more" type="button" data-bag-close><span>Continue shopping</span></button>
     <p class="bag__note"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><span>Dispatch in 24 to 48 hours on working days. <a href="https://www.bigmusclesnutrition.com/pages/delivery-policy" target="_blank" rel="noopener">Delivery policy</a></span></p>
@@ -311,6 +313,8 @@
   </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="catalog.js"></script>
+<script src="checkout.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,16 +1,9 @@
 # Working on this project
 
-Run `npm run dev` to start the local preview. After changes, run
-`node --check app.js` and `npm run build`.
+Use Node 24. Install with `npm ci` and run `npm run dev`. See README.md for private admin access. Keep generated files, database state, credentials and ZIP archives out of Git.
 
-Check the homepage, catalogue, search, flavour selection, and bag at desktop
-and phone sizes. Check short landscape screens when changing overlays.
-Checkout is a demonstration.
+Run `node --check app.js`, `npm test` and `npm run build` before pushing. Check homepage, catalogue, search, flavours, bag persistence and both test payment paths at desktop and phone sizes. Check checkout on short landscape screens. Verify order status after refreshing and confirm that cancelling restores stock.
 
-Use short, descriptive commits for completed changes. Push verified milestones
-to GitHub. For larger changes, use a branch and a pull request.
+For optional browser automation, use a separate disposable database with `npm run dev:qa` after local setup. With Chrome installed and Playwright available to Node, run `node tests/browser.cjs`. It creates QA orders and a sample product on port 5173.
 
-Commit source files and required assets. Generated output, ZIP archives,
-dependencies, and local environment settings stay out of version control.
-
-Brand photographs and product data retain their original ownership.
+Use short descriptive commits and push verified milestones to GitHub. Use a branch and draft pull request for larger changes. Brand photographs and product data retain their original ownership.

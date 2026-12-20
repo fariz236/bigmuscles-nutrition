@@ -3,7 +3,13 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "dev": "node server.mjs",
-    "start": "node server.mjs"
+    "dev": "node setup.mjs && npm run build && wrangler dev --local --ip 127.0.0.1 --port 5180 --persist-to .wrangler/store",
+    "dev:qa": "npm run build && wrangler dev --local --ip 127.0.0.1 --port 5173 --persist-to .wrangler/qa",
+    "start": "npm run dev",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
   }
 }

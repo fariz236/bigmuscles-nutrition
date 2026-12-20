@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Store management · BigMuscles</title>
+  <link rel="icon" href="assets/cut/creatine.webp">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="admin.js"></script>
+</head>
+<body>
+<header><div class="bar"><a href="/">BIGMUSCLES</a><span>Store management</span>
+  <button id="logout" hidden>Sign out</button></div></header>
+<main>
+  <form id="login">
+    <small>PRIVATE ACCESS</small><h1>Store admin</h1>
+    <label>Admin key<input required type="password" id="key" autocomplete="current-password"></label>
+    <button class="primary">Sign in</button>
+  </form>
+  <nav hidden><button id="orders">Orders</button><button id="products">Products</button>
+    <strong id="mode"></strong></nav>
+  <p id="notice" role="status"></p>
+  <section id="panel"></section>
+</main>
+<dialog><form id="edit"></form></dialog>
+</body></html>
